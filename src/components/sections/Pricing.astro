@@ -1,0 +1,854 @@
+
+---
+const projects = [
+  {
+    name: "Everglades H1H2",
+    tab: "Everglades H1H2",
+    category: "1 & 2 BHK APARTMENTS",
+    status: "NEW LAUNCH",
+    units: [
+      { type: "1 BHK", area: "517", price: "₹49 L" },
+      { type: "2 BHK", area: "760", price: "₹70 L" },
+      { type: "1+1 BHK", area: "1,034", price: "₹1 Cr" },
+    ],
+  },
+  {
+    name: "The Canopy",
+    tab: "The Canopy",
+    category: "2 & 3 BHK APARTMENTS",
+    status: "ONGOING",
+    units: [
+      { type: "2 BHK", area: "950", price: "₹90 L" },
+      { type: "3 BHK", area: "1,309", price: "₹1.29 Cr" },
+      { type: "3 BHK", area: "1,355", price: "₹1.32 Cr" },
+      { type: "3 BHK", area: "1,360", price: "₹1.34 Cr" },
+      { type: "3 BHK", area: "1,382", price: "₹1.36 Cr" },
+    ],
+  },
+  {
+    name: "The Highgardens",
+    tab: "The Highgardens",
+    category: "2 & 3 BHK RESIDENCES",
+    status: "ONGOING",
+    units: [
+      { type: "2 BHK", area: "1,002", price: "₹95 L" },
+      { type: "2 BHK", area: "1,092", price: "₹1.04 Cr" },
+      { type: "2+2 BHK", area: "2,180", price: "₹2 Cr" },
+      { type: "3 BHK", area: "1,433", price: "₹1.49 Cr" },
+    ],
+  },
+  {
+    name: "The Cove",
+    tab: "The Cove",
+    category: "TWIN VILLAS",
+    status: "ONGOING",
+    units: [
+      { type: "Twin Villa", area: "2,170", price: "₹3 Cr" },
+    ],
+  },
+  {
+    name: "Misty Green",
+    tab: "Misty Green",
+    category: "RESIDENTIAL PLOTS",
+    status: "ONGOING",
+    units: [
+      { type: "Plot", area: "1,938", price: "₹1.35 Cr" },
+      { type: "Plot", area: "2,000", price: "₹1.40 Cr" },
+      { type: "Plot", area: "2,500", price: "₹1.66 Cr" },
+    ],
+  },
+  {
+    name: "The Rivolo",
+    tab: "The Rivolo",
+    category: "PRIVATE VILLAS",
+    status: "ONGOING",
+    units: [
+      { type: "Villa", area: "3,600", price: "₹4.5 Cr" },
+      { type: "Villa", area: "4,600", price: "₹5.8 Cr" },
+    ],
+  },
+];
+---
+
+<section class="price-section" id="pricing">
+  <div class="price-container">
+
+    <!-- SECTION HEADING -->
+
+    <div class="price-heading">
+      <span class="section-label">RESIDENCES & INVESTMENT</span>
+
+      <h2>
+        Our projects,<span> one township.</span>
+      </h2>
+
+      <p>
+        Explore residences and plots at <strong>Paranjape Forest Trails Bhugaon</strong>,
+        a thoughtfully planned <strong>ForestTrails Township</strong>.
+      </p>
+    </div>
+
+    <!-- PROJECT TABS -->
+
+    <div class="project-tabs" role="tablist" aria-label="Select a project">
+      {projects.map((project, index) => (
+        <button
+          class:list={["project-tab", { active: index === 0 }]}
+          type="button"
+          role="tab"
+          id={`project-tab-${index}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls={`project-panel-${index}`}
+          data-project-tab={index}
+        >
+          {project.tab}
+        </button>
+      ))}
+    </div>
+
+    <!-- PROJECT DETAILS -->
+
+    <div class="project-display">
+
+      {projects.map((project, index) => (
+        <div
+          class="project-panel"
+          id={`project-panel-${index}`}
+          role="tabpanel"
+          aria-labelledby={`project-tab-${index}`}
+          data-project-panel={index}
+          hidden={index !== 0}
+        >
+
+          <!-- PROJECT INFORMATION -->
+
+          <div class="project-overview">
+
+            <span class="project-status">{project.status}</span>
+
+            <h3>{project.name}</h3>
+
+            <span class="project-category">{project.category}</span>
+
+            <div class="project-location">
+              <span class="location-dot"></span>
+              BHUGAON, PUNE
+            </div>
+
+            <a href="#enquiry" class="project-cta">
+              ENQUIRE ABOUT THIS PROJECT
+            </a>
+
+          </div>
+
+          <!-- PRICING TABLE -->
+
+          <div class="project-pricing">
+
+            <div class="table-header">
+              <span>RESIDENCE</span>
+              <span>CARPET AREA</span>
+              <span>STARTING PRICE*</span>
+              <span></span>
+            </div>
+
+            {project.units.map((unit) => (
+              <div class="price-row">
+
+                <span class="unit-type">{unit.type}</span>
+
+                <span class="unit-area">
+                  {unit.area}
+                  <small> sq. ft.</small>
+                </span>
+
+                <strong class="unit-price">{unit.price}</strong>
+
+                <a
+                  href="#enquiry"
+                  class="cost-link"
+                  aria-label={`Enquire about ${project.name} ${unit.type}`}
+                >
+                  Enquire
+                </a>
+
+              </div>
+            ))}
+
+            <div class="pricing-footnote">
+              <span>Project location: Bhugaon, Pune</span>
+              <span>Prices are indicative and subject to change.</span>
+            </div>
+
+          </div>
+
+        </div>
+      ))}
+
+    </div>
+
+    <!-- ATHASHRI OFFERING -->
+
+    <div class="athashri-strip">
+
+      <div class="athashri-title">
+        <span class="section-label">ANOTHER RESIDENTIAL OPPORTUNITY</span>
+
+        <h3>Athashri <em>B3</em></h3>
+
+        <p>Thoughtfully planned 2 & 2.5 BHK residences</p>
+      </div>
+
+      <div class="athashri-price">
+        <span>ALL-INCLUSIVE PRICING</span>
+        <strong>₹87 L*</strong>
+      </div>
+
+      <a href="#enquiry" class="athashri-cta">
+        EXPLORE OFFERING
+      </a>
+
+    </div>
+
+    <!-- DISCLAIMER -->
+
+    <p class="disclaimer">
+      *Prices are indicative and subject to availability and confirmation.
+      Please enquire for the latest pricing, carpet area details and applicable terms.
+    </p>
+
+  </div>
+</section>
+
+<script>
+  const pricingSections = document.querySelectorAll(".price-section");
+
+  pricingSections.forEach((section) => {
+    const tabs = section.querySelectorAll("[data-project-tab]");
+    const panels = section.querySelectorAll("[data-project-panel]");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const selectedIndex = tab.getAttribute("data-project-tab");
+
+        tabs.forEach((item) => {
+          const isActive =
+            item.getAttribute("data-project-tab") === selectedIndex;
+
+          item.classList.toggle("active", isActive);
+          item.setAttribute("aria-selected", String(isActive));
+        });
+
+        panels.forEach((panel) => {
+          const isSelected =
+            panel.getAttribute("data-project-panel") === selectedIndex;
+
+          panel.hidden = !isSelected;
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  /* MAIN SECTION */
+
+  .price-section {
+    padding: 100px 0 75px;
+    background: #f3f5f0;
+    color: #202c25;
+  }
+
+  .price-container {
+    width: min(92%, 1500px);
+    margin: 0 auto;
+  }
+
+  /* HEADING */
+
+  .price-heading {
+    margin-bottom: 45px;
+  }
+
+  .section-label {
+    display: block;
+    color: #9a8258;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .price-heading h2 {
+    margin-top: 18px;
+    color: #202820;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1.8px;
+  }
+
+  .price-heading h2 span {
+    color: #214b37;
+  }
+
+  .price-heading p {
+    margin-top: 15px;
+    color: #68756b;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .price-heading p strong {
+    color: #214b37;
+    font-weight: 700;
+  }
+
+  /* PROJECT TABS */
+
+  .project-tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #e3e7df;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #a9b5a9 transparent;
+  }
+
+  .project-tab {
+    flex: 1 0 auto;
+    min-height: 54px;
+    padding: 12px 19px;
+    border: 0;
+    background: transparent;
+    color: #37443a;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .project-tab:hover {
+    background: #edf2ed;
+  }
+
+  .project-tab.active {
+    background: #193d2c;
+    color: #fff;
+  }
+
+  .project-tab:focus-visible,
+  .cost-link:focus-visible,
+  .project-cta:focus-visible,
+  .athashri-cta:focus-visible {
+    outline: 2px solid #b49a67;
+    outline-offset: 3px;
+  }
+
+  /* PROJECT DISPLAY */
+
+  .project-display {
+    margin-top: 35px;
+    min-height: 370px;
+    background: #fff;
+    border: 1px solid #e8ebe5;
+    box-shadow: 0 12px 35px rgba(32, 60, 44, 0.035);
+  }
+
+  .project-panel {
+    display: grid;
+    grid-template-columns: 0.75fr 1.5fr;
+    gap: 55px;
+    padding: 55px 50px 45px;
+    animation: panelReveal 0.35s ease;
+  }
+
+  .project-panel[hidden] {
+    display: none;
+  }
+
+  @keyframes panelReveal {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* PROJECT INFORMATION */
+
+  .project-overview {
+    padding: 4px 0;
+  }
+
+  .project-status {
+    display: inline-block;
+    color: #9a8258;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+  }
+
+  .project-overview h3 {
+    margin-top: 20px;
+    color: #214532;
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 3.6vw, 49px);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .project-category {
+    display: block;
+    margin-top: 15px;
+    color: #38483c;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .project-location {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 23px;
+    color: #7b837a;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.1px;
+  }
+
+  .location-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9c865f;
+  }
+
+  .project-cta {
+    display: inline-block;
+    margin-top: 33px;
+    padding: 15px 22px;
+    background: #244b35;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    transition: background 0.25s ease;
+  }
+
+  .project-cta:hover {
+    background: #142f21;
+  }
+
+  /* PRICING TABLE */
+
+  .project-pricing {
+    min-width: 0;
+  }
+
+  .table-header,
+  .price-row {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr 0.95fr 100px;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .table-header {
+    min-height: 32px;
+    border-bottom: 1px solid #dce2dc;
+    color: #475249;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+  }
+
+  .price-row {
+    min-height: 65px;
+    border-bottom: 1px solid #e7ebe6;
+  }
+
+  .unit-type {
+    color: #283a2e;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .unit-area {
+    color: #3c473e;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  .unit-area small {
+    color: #858b83;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+  }
+
+  .unit-price {
+    color: #244a35;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .cost-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 37px;
+    padding: 8px 10px;
+    border: 1px solid #b5c1b3;
+    color: #244b35;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .cost-link:hover {
+    background: #244b35;
+    border-color: #244b35;
+    color: #fff;
+  }
+
+  .pricing-footnote {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    color: #818980;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  /* ATHASHRI */
+
+  .athashri-strip {
+    display: grid;
+    grid-template-columns: 1.2fr 0.7fr auto;
+    align-items: center;
+    gap: 35px;
+    margin-top: 30px;
+    padding: 38px 42px;
+    background: #193d2c;
+    color: #fff;
+  }
+
+  .athashri-title h3 {
+    margin-top: 11px;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 400;
+  }
+
+  .athashri-title h3 em {
+    color: #d6c39b;
+  }
+
+  .athashri-title p {
+    margin-top: 5px;
+    color: #d1d9d1;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+  }
+
+  .athashri-price {
+    padding-left: 28px;
+    border-left: 1px solid rgba(255,255,255,0.25);
+  }
+
+  .athashri-price span {
+    display: block;
+    color: #d6c39b;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+  }
+
+  .athashri-price strong {
+    display: block;
+    margin-top: 8px;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 400;
+  }
+
+  .athashri-cta {
+    display: inline-block;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #d6c39b;
+    transition: color 0.25s ease;
+  }
+
+  .athashri-cta:hover {
+    color: #d6c39b;
+  }
+
+  /* CENTERED DISCLAIMER */
+
+  .disclaimer {
+    max-width: 900px;
+    margin: 25px auto 0;
+    color: #858c82;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0.2px;
+    text-align: center;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 1000px) {
+    .project-panel {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .project-overview h3 {
+      font-size: 38px;
+    }
+
+    .athashri-strip {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .athashri-cta {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* MOBILE — RESPONSIVE LAYOUT */
+
+  @media (max-width: 600px) {
+    .price-section {
+      padding: 58px 0 48px;
+    }
+
+    .price-container {
+      width: min(92%, 520px);
+    }
+
+    .price-heading {
+      margin-bottom: 26px;
+    }
+
+    .section-label {
+      font-size: 9px;
+      letter-spacing: 1.7px;
+    }
+
+    .price-heading h2 {
+      margin-top: 13px;
+      font-size: clamp(34px, 9vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -1.4px;
+    }
+
+    .price-heading p {
+      max-width: 440px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* Mobile project selector: show every project without horizontal scrolling. */
+    .project-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      padding: 5px 0;
+      overflow: visible;
+    }
+
+    .project-tab {
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 10px 8px;
+      font-size: 10px;
+      line-height: 1.35;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .project-display {
+      min-height: 0;
+      margin-top: 15px;
+    }
+
+    .project-panel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 25px;
+      padding: 26px 16px 22px;
+    }
+
+    .project-overview h3 {
+      font-size: clamp(31px, 8vw, 36px);
+      line-height: 1.08;
+    }
+
+    .project-pricing {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .table-header,
+    .price-row {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 5px;
+    }
+
+    .table-header {
+      min-height: 38px;
+      font-size: 7px;
+      line-height: 1.35;
+      letter-spacing: 0.45px;
+    }
+
+    .table-header span {
+      min-width: 0;
+      white-space: normal;
+    }
+
+    .table-header span:last-child,
+    .cost-link {
+      display: none;
+    }
+
+    .price-row {
+      min-height: 58px;
+    }
+
+    .unit-type {
+      font-size: 10px;
+      line-height: 1.3;
+    }
+
+    .unit-area {
+      font-size: 16px;
+    }
+
+    .unit-area small {
+      font-size: 8px;
+    }
+
+    .unit-price {
+      font-size: clamp(16px, 4.5vw, 19px);
+    }
+
+    .pricing-footnote {
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 17px;
+      font-size: 9px;
+    }
+
+    .athashri-strip {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 19px;
+      margin-top: 20px;
+      padding: 25px 20px;
+    }
+
+    .athashri-title h3 {
+      font-size: 31px;
+    }
+
+    .athashri-price {
+      padding: 16px 0 0;
+      border-left: 0;
+      border-top: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .athashri-price strong {
+      font-size: 32px;
+    }
+
+    .athashri-cta {
+      grid-column: auto;
+      justify-self: start;
+      min-height: 24px;
+    }
+
+    .disclaimer {
+      margin-top: 19px;
+      padding: 0 5px;
+      font-size: 9px;
+      line-height: 1.7;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .price-container {
+      width: 94%;
+    }
+
+    .project-panel {
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+
+    .table-header,
+    .price-row {
+      gap: 3px;
+    }
+
+    .unit-type {
+      font-size: 9px;
+    }
+
+    .unit-area {
+      font-size: 15px;
+    }
+
+    .unit-price {
+      font-size: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-panel {
+      animation: none;
+    }
+
+    .project-tab,
+    .project-cta,
+    .cost-link {
+      transition: none;
+    }
+  }
+</style>

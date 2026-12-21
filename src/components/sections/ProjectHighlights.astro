@@ -1,0 +1,431 @@
+
+---
+const highlights = [
+  {
+    title: "Equestrian\nCentre",
+    name: "Equestrian Centre",
+    tagline: "A distinctive experience, close to home.",
+    description: "Discover an equestrian lifestyle within the township.",
+    image: "/images/highlights/equestrian-centre.jpg",
+  },
+  {
+    title: "Mountain\nBiking",
+    name: "Mountain Biking",
+    tagline: "Find your own path.",
+    description: "For those who enjoy the outdoors and an active lifestyle.",
+    image: "/images/highlights/mountain-biking.jpg",
+  },
+  {
+    title: "Archery",
+    name: "Archery",
+    tagline: "Focus. Aim. Experience.",
+    description: "A unique recreational pursuit for enthusiasts.",
+    image: "/images/highlights/archery.jpg",
+  },
+  {
+    title: "Cafes &\nShopping",
+    name: "Cafes and Shopping Centre",
+    tagline: "Everyday convenience, just around the corner.",
+    description: "Enjoy access to cafes and shopping within the township.",
+    image: "/images/highlights/cafes-shopping.jpg",
+  },
+  {
+    title: "Shri Ravishankar\nVidya Mandir",
+    name: "Shri Ravishankar Vidya Mandir School",
+    tagline: "A learning environment within the community.",
+    description: "A school within the Forest Trails township.",
+    image: "/images/highlights/school.jpg",
+  },
+  {
+    title: "The Cliff\nLifestyle Club",
+    name: "The Cliff – Lifestyle Club",
+    tagline: "A place to connect and unwind.",
+    description: "A dedicated lifestyle destination for the community.",
+    image: "/images/highlights/lifestyle-club.jpg",
+  },
+  {
+    title: "The Cliff\nFine Dining",
+    name: "The Cliff – Fine Dining",
+    tagline: "Make every occasion memorable.",
+    description: "A fine-dining experience within the township.",
+    image: "/images/highlights/fine-dining.jpg",
+  },
+];
+---
+
+<section class="highlights-section" id="project-highlights">
+  <div class="highlights-container">
+
+    <div class="highlights-heading">
+      <span class="heading-kicker">BEYOND EVERYDAY LIVING</span>
+      <h2>More to <em>experience.</em></h2>
+      <p>
+        Explore <strong>Paranjape Forest Trails Bhugaon</strong>,
+        a thoughtfully designed <strong>ForestTrails Township</strong>
+        offering distinctive experiences and a nature-inspired lifestyle.
+      </p>
+      <span class="heading-line"></span>
+    </div>
+
+    <div class="highlights-grid">
+      {highlights.map((item, index) => (
+        <article class={`highlight-card card-${index + 1}`}>
+          <div class="highlight-image">
+            <img
+              src={item.image}
+              alt={item.name}
+              loading="lazy"
+            />
+
+            <div class="highlight-shade"></div>
+
+            <span class="highlight-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <h3>
+              {item.title.split("\n").map((line) => (
+                <span>{line}</span>
+              ))}
+            </h3>
+          </div>
+
+          <div class="highlight-info">
+            <h4>{item.tagline}</h4>
+            <p>{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="highlights-footer">
+      <span>ForestTrails Township Lifestyle</span>
+      <p>More than a home. A world of experiences.</p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .highlights-section {
+    position: relative;
+    padding: 95px 0 85px;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .highlights-container {
+    width: min(92%, 1440px);
+    margin: 0 auto;
+  }
+
+  /* HEADING */
+
+  .highlights-heading {
+    text-align: center;
+    margin-bottom: 65px;
+  }
+
+  .heading-kicker {
+    display: block;
+    color: #9a8054;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+  .highlights-heading h2 {
+    margin-top: 13px;
+    color: #214532;
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 5vw, 62px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+  }
+
+  .highlights-heading h2 em {
+    color: #89977d;
+    font-weight: 400;
+  }
+
+  .highlights-heading p {
+    max-width: 540px;
+    margin: 15px auto 0;
+    color: #777d73;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .highlights-heading p strong {
+    color: #344b39;
+    font-weight: 700;
+  }
+
+  .heading-line {
+    display: block;
+    width: 45px;
+    height: 1px;
+    margin: 23px auto 0;
+    background: #b49a6a;
+  }
+
+  /* GALLERY */
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 42px;
+    align-items: start;
+  }
+
+  .highlight-card {
+    min-width: 0;
+  }
+
+  .card-2,
+  .card-5 {
+    margin-top: 65px;
+  }
+
+  /* CENTRE THE LAST CARD */
+
+  .card-7 {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  /* IMAGE */
+
+  .highlight-image {
+    position: relative;
+    width: 100%;
+    height: 275px;
+    overflow: hidden;
+    background: #dce3d8;
+    border-radius: 3px;
+    isolation: isolate;
+  }
+
+  .highlight-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  .highlight-card:hover .highlight-image img {
+    transform: scale(1.055);
+  }
+
+  .highlight-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(12, 24, 15, 0.02) 15%,
+      rgba(12, 24, 15, 0.12) 45%,
+      rgba(12, 24, 15, 0.75) 100%
+    );
+  }
+
+  .highlight-number {
+    position: absolute;
+    z-index: 2;
+    top: 17px;
+    left: 18px;
+    color: rgba(255,255,255,0.95);
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .highlight-image h3 {
+    position: absolute;
+    z-index: 2;
+    right: 15px;
+    bottom: 24px;
+    left: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: clamp(26px, 2.5vw, 35px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.7px;
+    text-align: center;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+
+  /* TEXT */
+
+  .highlight-info {
+    padding: 17px 9px 0;
+    text-align: center;
+  }
+
+  .highlight-info h4 {
+    color: #293b2e;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .highlight-info p {
+    max-width: 360px;
+    margin: 6px auto 0;
+    color: #777d73;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  /* FOOTER */
+
+  .highlights-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 75px;
+    padding-top: 22px;
+    border-top: 1px solid #e7e8e2;
+  }
+
+  .highlights-footer span {
+    color: #99845e;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .highlights-footer p {
+    color: #687568;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 900px) {
+    .highlights-grid {
+      column-gap: 16px;
+      row-gap: 30px;
+    }
+
+    .highlight-image {
+      height: 220px;
+    }
+
+    .highlight-image h3 {
+      font-size: 25px;
+    }
+
+    .card-2,
+    .card-5 {
+      margin-top: 45px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 600px) {
+    .highlights-section {
+      padding: 65px 0 55px;
+    }
+
+    .highlights-heading {
+      margin-bottom: 38px;
+    }
+
+    .highlights-heading h2 {
+      font-size: 39px;
+    }
+
+    .highlights-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+      row-gap: 28px;
+    }
+
+    .card-2,
+    .card-5 {
+      margin-top: 35px;
+    }
+
+    /* Centre the seventh card on mobile */
+
+    .card-7 {
+      grid-column: 1 / -1;
+      width: 75%;
+      justify-self: center;
+      margin-top: 0;
+    }
+
+    .highlight-image {
+      height: 190px;
+    }
+
+    .highlight-image h3 {
+      font-size: 21px;
+      bottom: 16px;
+    }
+
+    .highlight-number {
+      top: 12px;
+      left: 12px;
+      font-size: 10px;
+    }
+
+    .highlight-info {
+      padding: 12px 3px 0;
+    }
+
+    .highlight-info h4 {
+      font-size: 10px;
+    }
+
+    .highlight-info p {
+      font-size: 9px;
+      line-height: 1.6;
+    }
+
+    .highlights-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 45px;
+    }
+
+    .highlights-footer p {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .highlight-image {
+      height: 160px;
+    }
+
+    .highlight-image h3 {
+      font-size: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .highlight-image img {
+      transition: none;
+    }
+  }
+</style>

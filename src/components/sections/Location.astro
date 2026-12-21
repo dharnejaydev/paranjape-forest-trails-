@@ -1,0 +1,624 @@
+
+---
+import mapImage from "../../images/location/forest-trails-connectivity-map.webp";
+
+const destinations = [
+  { number: "01", category: "WEST CONNECTIVITY", name: "Hinjewadi", time: "28 min" },
+  { number: "02", category: "LANDMARK", name: "Baner", time: "12 min" },
+  { number: "03", category: "CITY CONNECTIVITY", name: "Chandani Chowk", time: "6 min" },
+  { number: "04", category: "METRO CONNECTIVITY", name: "Vanaz Metro Station", time: "9 min" },
+  { number: "05", category: "NEARBY LOCALITY", name: "Kothrud", time: "8 min" },
+  { number: "06", category: "RAILWAY CONNECTIVITY", name: "Pune Railway Station", time: "18–20 min" },
+  { number: "07", category: "AIR CONNECTIVITY", name: "Pune Airport", time: "22–25 min" },
+  { number: "08", category: "SHOPPING & ENTERTAINMENT", name: "City Pride", time: "18–20 min" },
+  { number: "09", category: "NATURE & LEISURE", name: "Khadakwasla View Point", time: "8 min" },
+];
+
+const markers = [
+  { x: 649, y: 180, name: "Hinjewadi" },
+  { x: 890, y: 269, name: "Baner" },
+  { x: 1000, y: 370, name: "Chandani Chowk" },
+  { x: 997, y: 510, name: "Vanaz Metro Station" },
+  { x: 1089, y: 575, name: "Kothrud" },
+  { x: 1440, y: 453, name: "Pune Railway Station" },
+  { x: 1518, y: 190, name: "Pune Airport" },
+  { x: 1299, y: 530, name: "City Pride" },
+  { x: 756, y: 769, name: "Khadakwasla View Point" },
+];
+
+const routes = [
+  "M 768 420 Q 700 270 649 180",
+  "M 768 420 Q 805 300 890 269",
+  "M 768 420 Q 875 345 1000 370",
+  "M 768 420 Q 860 450 997 510",
+  "M 768 420 Q 920 490 1089 575",
+  "M 768 420 Q 1110 300 1440 453",
+  "M 768 420 Q 1150 160 1518 190",
+  "M 768 420 Q 1070 430 1299 530",
+  "M 768 420 Q 735 590 756 769",
+];
+---
+
+<section class="location-section" id="location">
+  <div class="location-container">
+
+    <!-- SECTION HEADING -->
+    <div class="location-heading">
+      <div class="heading-main">
+        <span class="location-kicker">PARANJAPE FOREST TRAILS BHUGAON · THE ART OF CONNECTED LIVING</span>
+
+        <h2>
+          Well connected.<br />
+          <em>Naturally positioned.</em>
+        </h2>
+      </div>
+
+      <p>
+        A location that brings the best of Pune within reach, while keeping you close to the calm of nature at Paranjape Forest Trails Bhugaon, a thoughtfully planned ForestTrails Township.
+      </p>
+    </div>
+
+    <!-- MAP AND CONNECTIVITY -->
+    <div class="location-layout">
+
+      <!-- MAP -->
+      <div class="location-map-card">
+
+        <div class="map-topline">
+          <span>FORESTTRAILS TOWNSHIP</span>
+          <span>BHUGAON · PUNE</span>
+        </div>
+
+        <div class="location-map-frame">
+
+          <img
+            class="location-map-image"
+            src={mapImage.src}
+            alt="Forest Trails Township connectivity map, Bhugaon, Pune"
+            loading="lazy"
+          />
+
+          <svg
+            class="map-marker-overlay"
+            viewBox="0 0 1777 830"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="goldMarker">
+                <stop offset="0%" stop-color="#fffbe3" />
+                <stop offset="40%" stop-color="#f5d76a" />
+                <stop offset="100%" stop-color="#b48722" />
+              </radialGradient>
+
+              <filter id="goldGlow" x="-150%" y="-150%" width="400%" height="400%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <filter id="projectShadow" x="-150%" y="-150%" width="400%" height="400%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- STATIC GOLDEN DOTTED ROUTES -->
+            <g class="connectivity-routes">
+              {routes.map((route) => (
+                <path d={route} class="route-path" />
+              ))}
+            </g>
+
+            <!-- ANIMATED MOVING 3D DOTS -->
+            <g class="moving-dots">
+              {routes.map((route, index) => (
+                <circle
+                  r="5"
+                  class="moving-dot"
+                  style={`animation-delay: ${index * 0.25}s`}
+                >
+                  <animateMotion
+                    dur={`${3 + index * 0.35}s`}
+                    begin={`${index * 0.35}s`}
+                    repeatCount="indefinite"
+                    path={route}
+                  />
+                </circle>
+              ))}
+            </g>
+
+            <!-- DESTINATION MARKERS -->
+            {markers.map((marker) => (
+              <g
+                class="map-marker"
+                transform={`translate(${marker.x} ${marker.y})`}
+              >
+                <circle class="marker-pulse" r="13" />
+                <circle class="marker-shadow" r="9" />
+                <circle class="marker-halo" r="7" />
+                <circle class="marker-core" r="5" />
+                <title>{marker.name}</title>
+              </g>
+            ))}
+
+            <!-- FOREST TRAILS PROJECT MARKER -->
+            <g class="project-marker" transform="translate(768 420)">
+              <circle class="project-pulse" r="29" />
+              <circle class="project-outer" r="18" />
+              <circle class="project-inner" r="10" />
+              <circle class="project-centre" r="4" />
+            </g>
+
+          </svg>
+        </div>
+
+        <div class="map-caption">
+          <span>01 — PROJECT LOCATION</span>
+          <span>09 — CONNECTIVITY HIGHLIGHTS</span>
+        </div>
+      </div>
+
+      <!-- CONNECTIVITY LIST -->
+      <div class="location-content">
+
+        <div class="list-heading">
+          <span>NEARBY CONNECTIVITY</span>
+          <span>TRAVEL TIME*</span>
+        </div>
+
+        <div class="location-list">
+          {destinations.map((destination) => (
+            <article class="location-item">
+
+              <span class="location-number">
+                {destination.number}
+              </span>
+
+              <div class="location-item-content">
+                <span class="location-category">
+                  {destination.category}
+                </span>
+
+                <h3>{destination.name}</h3>
+              </div>
+
+              <div class="location-time">
+                <strong>{destination.time}</strong>
+                <span>Approx.</span>
+              </div>
+
+            </article>
+          ))}
+        </div>
+
+        <p class="location-note">
+          *Travel times are indicative and may vary depending on traffic
+          and road conditions.
+        </p>
+
+      </div>
+    </div>
+
+    <!-- BOTTOM SIGNATURE -->
+    <div class="location-footer">
+      <span>Paranjape Forest Trails Bhugaon </span>
+      <p>Closer to everything. Connected to nature.</p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .location-section {
+    padding: 105px 0 85px;
+    background: #f7f6f0;
+    overflow: hidden;
+  }
+
+  .location-container {
+    width: min(94%, 1500px);
+    margin: 0 auto;
+  }
+
+  /* HEADING */
+
+  .location-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 55px;
+  }
+
+  .location-kicker {
+    color: #a28b60;
+    font: 700 10px Arial, sans-serif;
+    letter-spacing: 3px;
+  }
+
+  .location-heading h2 {
+    margin-top: 17px;
+    color: #203d2c;
+    font: 400 clamp(42px, 5vw, 66px)/1.08 Georgia, serif;
+    letter-spacing: -1.8px;
+  }
+
+  .location-heading h2 em {
+    color: #89977e;
+    font-weight: 400;
+  }
+
+  .location-heading > p {
+    max-width: 355px;
+    padding-bottom: 9px;
+    color: #777b71;
+    font: 13px/2 Arial, sans-serif;
+  }
+
+  /* LAYOUT */
+
+  .location-layout {
+    display: grid;
+    grid-template-columns: 1.13fr 0.87fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  /* MAP CARD */
+
+  .location-map-card {
+    min-width: 0;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e7e3d9;
+    box-shadow: 0 18px 55px rgba(37, 52, 38, 0.07);
+  }
+
+  .map-topline,
+  .map-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #9b8966;
+    font: 700 8px Arial, sans-serif;
+    letter-spacing: 1.7px;
+  }
+
+  .map-topline {
+    padding: 7px 5px 13px;
+  }
+
+  .location-map-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #e8eadf;
+  }
+
+  .location-map-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .map-marker-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .map-caption {
+    padding: 14px 5px 5px;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  /* STATIC DOTTED ROUTES */
+
+  .connectivity-routes {
+    fill: none;
+    stroke: #a77c24;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1 11;
+    opacity: 0.95;
+    filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.9));
+  }
+
+  .route-path {
+    fill: none;
+    stroke: #a77c24;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1 11;
+  }
+
+  /* MOVING 3D GOLD DOTS */
+
+  .moving-dot {
+    fill: #ffe28a;
+    stroke: #fff8d9;
+    stroke-width: 2;
+    filter:
+      drop-shadow(0 0 3px #d9a52c)
+      drop-shadow(0 0 7px rgba(224, 174, 52, 0.8));
+  }
+
+  /* DESTINATION MARKERS */
+
+  .marker-pulse {
+    fill: rgba(218, 173, 47, 0.22);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: destinationPulse 2.8s ease-out infinite;
+  }
+
+  .marker-shadow {
+    fill: #94701d;
+    opacity: 0.35;
+  }
+
+  .marker-halo {
+    fill: #fff;
+    stroke: #c9a03c;
+    stroke-width: 2;
+    filter: url(#goldGlow);
+  }
+
+  .marker-core {
+    fill: url(#goldMarker);
+    stroke: #fff9dc;
+    stroke-width: 1.2;
+    filter: url(#goldGlow);
+  }
+
+  /* PROJECT MARKER */
+
+  .project-pulse {
+    fill: rgba(160, 43, 34, 0.18);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: destinationPulse 2.2s ease-out infinite;
+  }
+
+  .project-outer {
+    fill: #a52e25;
+    stroke: #fff;
+    stroke-width: 3;
+    filter: url(#projectShadow);
+  }
+
+  .project-inner {
+    fill: #fff;
+  }
+
+  .project-centre {
+    fill: #a52e25;
+  }
+
+  @keyframes destinationPulse {
+    0% {
+      transform: scale(0.7);
+      opacity: 0.85;
+    }
+
+    100% {
+      transform: scale(2.3);
+      opacity: 0;
+    }
+  }
+
+  /* LIST HEADING */
+
+  .list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0 18px;
+    border-bottom: 1px solid #dcd9cf;
+    color: #9a855e;
+    font: 700 9px Arial, sans-serif;
+    letter-spacing: 1.8px;
+  }
+
+  /* DESTINATION ROWS */
+
+  .location-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    min-height: 74px;
+    padding: 12px 2px;
+    border-bottom: 1px solid #e2dfd6;
+    transition: padding 0.25s ease, background 0.25s ease;
+  }
+
+  .location-item:hover {
+    padding-left: 8px;
+    background: rgba(226, 225, 211, 0.25);
+  }
+
+  .location-number {
+    flex-shrink: 0;
+    width: 24px;
+    color: #a99b80;
+    font: 13px Georgia, serif;
+  }
+
+  .location-item-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .location-category {
+    color: #9b927f;
+    font: 700 8px Arial, sans-serif;
+    letter-spacing: 1.3px;
+  }
+
+  .location-item h3 {
+    margin-top: 6px;
+    color: #293d30;
+    font: 400 13px Arial, sans-serif;
+    line-height: 1.4;
+  }
+
+  /* TRAVEL TIME */
+
+  .location-time {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    min-width: 90px;
+  }
+
+  .location-time strong {
+    color: #b17e80;
+    font: 400 21px Georgia, serif;
+    white-space: nowrap;
+  }
+
+  .location-time span {
+    margin-top: 3px;
+    color: #99958c;
+    font: 9px Arial, sans-serif;
+  }
+
+  .location-note {
+    margin-top: 17px;
+    color: #99958b;
+    font: 10px/1.7 Arial, sans-serif;
+  }
+
+  /* FOOTER */
+
+  .location-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 65px;
+    padding-top: 20px;
+    border-top: 1px solid #e3e0d7;
+  }
+
+  .location-footer span {
+    color: #9b8966;
+    font: 700 9px Arial, sans-serif;
+    letter-spacing: 2px;
+  }
+
+  .location-footer p {
+    color: #657365;
+    font: italic 15px Georgia, serif;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 1000px) {
+    .location-layout {
+      grid-template-columns: 1fr;
+      gap: 38px;
+    }
+
+    .location-map-card {
+      max-width: 850px;
+      margin: 0 auto;
+      width: 100%;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 600px) {
+    .location-section {
+      padding: 65px 0 55px;
+    }
+
+    .location-heading {
+      display: block;
+      margin-bottom: 32px;
+    }
+
+    .location-heading h2 {
+      font-size: 40px;
+    }
+
+    .location-heading > p {
+      margin-top: 18px;
+    }
+
+    .location-map-card {
+      padding: 7px;
+    }
+
+    .map-topline {
+      font-size: 7px;
+      letter-spacing: 1px;
+    }
+
+    .map-caption {
+      font-size: 6px;
+      letter-spacing: 0.7px;
+    }
+
+    .location-layout {
+      gap: 30px;
+    }
+
+    .location-item {
+      min-height: 68px;
+      gap: 8px;
+    }
+
+    .location-item h3 {
+      font-size: 12px;
+    }
+
+    .location-category {
+      font-size: 7px;
+    }
+
+    .location-time {
+      min-width: 78px;
+    }
+
+    .location-time strong {
+      font-size: 18px;
+    }
+
+    .location-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 40px;
+    }
+
+    .location-footer p {
+      font-size: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marker-pulse,
+    .project-pulse {
+      animation: none;
+    }
+
+    .moving-dot {
+      display: none;
+    }
+  }
+</style>

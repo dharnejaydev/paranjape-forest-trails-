@@ -1,18 +1,16 @@
 {
-  "name": "paranjape-forest-trails",
+  "name": "forest-trails",
   "type": "module",
-  "version": "0.0.1",
-  "engines": {
-    "node": ">=22.23.4"
-  },
+  "version": "1.0.0",
+  "private": true,
   "scripts": {
     "dev": "astro dev",
+    "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.4",
-    "lucide-astro": "^0.556.0"
+    "astro": "^5.0.0"
   }
 }

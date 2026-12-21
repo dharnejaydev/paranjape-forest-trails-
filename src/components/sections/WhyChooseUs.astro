@@ -1,0 +1,263 @@
+
+---
+const features = [
+  {
+    icon: "trees",
+    title: "38K+ Trees Planted",
+    subtitle: "A greener way of living",
+  },
+  {
+    icon: "community",
+    title: "3,000+ Residents",
+    subtitle: "A thriving community",
+  },
+  {
+    icon: "township",
+    title: "210 Acres",
+    subtitle: "Integrated township",
+  },
+  {
+    icon: "horse",
+    title: "Equestrian Centre",
+    subtitle: "An exceptional lifestyle",
+  },
+];
+---
+
+<section class="usp-section" id="why-forest-trails">
+  <div class="usp-container">
+
+    <div class="usp-grid">
+
+      {features.map((feature) => (
+        <article class="usp-card">
+
+          <div class="usp-icon">
+
+            {feature.icon === "trees" && (
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M24 42V19M24 30L14 22M24 34L34 25"/>
+                <path d="M24 5C15 5 11 14 17 20C8 23 12 35 21 34"/>
+                <path d="M24 5C33 5 37 14 31 20C40 23 36 35 27 34"/>
+                <path d="M12 43H36"/>
+              </svg>
+            )}
+
+            {feature.icon === "community" && (
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle cx="24" cy="15" r="6"/>
+                <circle cx="11" cy="20" r="4"/>
+                <circle cx="37" cy="20" r="4"/>
+                <path d="M12 40V35C12 27 17 23 24 23C31 23 36 27 36 35V40"/>
+                <path d="M4 39V35C4 29 7 26 12 26"/>
+                <path d="M44 39V35C44 29 41 26 36 26"/>
+              </svg>
+            )}
+
+            {feature.icon === "township" && (
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M5 42L17 15L26 29L34 7L44 42H5Z"/>
+                <path d="M10 42H39"/>
+                <path d="M17 15L21 22M34 7L38 17"/>
+                <path d="M22 42V34H30V42"/>
+              </svg>
+            )}
+
+            {feature.icon === "horse" && (
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M10 34L15 23L13 13L23 8L32 12L39 10L42 17L36 25L34 35"/>
+                <path d="M15 23L27 22L35 29"/>
+                <path d="M18 34L15 43M31 34L35 43M8 43H40"/>
+              </svg>
+            )}
+
+          </div>
+
+          <div class="usp-content">
+            <h3>{feature.title}</h3>
+            <p>{feature.subtitle}</p>
+          </div>
+
+        </article>
+      ))}
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* SECTION */
+
+  .usp-section {
+    width: 100%;
+    padding: 45px 0;
+    background: #f5f5ef;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .usp-container {
+    width: min(92%, 1450px);
+    margin: 0 auto;
+  }
+
+  /* GRID */
+
+  .usp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* PREMIUM CARD */
+
+  .usp-card {
+    min-height: 145px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    position: relative;
+
+    background: linear-gradient(
+      135deg,
+      #214a35 0%,
+      #153525 100%
+    );
+
+    border: 1px solid rgba(207, 177, 119, 0.65);
+    border-radius: 15px;
+
+    box-shadow:
+      0 8px 24px rgba(19, 49, 32, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease,
+      border-color 0.35s ease;
+  }
+
+  .usp-card:hover {
+    transform: translateY(-5px);
+    border-color: #d7bd87;
+    box-shadow: 0 14px 30px rgba(19, 49, 32, 0.16);
+  }
+
+  /* GOLD ICON */
+
+  .usp-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(
+      145deg,
+      #ecd59f,
+      #c6a461
+    );
+
+    border-radius: 13px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .usp-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: #203a29;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* CARD CONTENT */
+
+  .usp-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .usp-content h3 {
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .usp-content p {
+    color: #d2d9cf;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.6px;
+    line-height: 1.5;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 1050px) {
+    .usp-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .usp-card {
+      min-height: 125px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 600px) {
+    .usp-section {
+      padding: 30px 0;
+    }
+
+    .usp-container {
+      width: 92%;
+    }
+
+    .usp-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .usp-card {
+      min-height: 100px;
+      padding: 16px;
+      gap: 14px;
+    }
+
+    .usp-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .usp-icon svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .usp-content h3 {
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .usp-content p {
+      font-size: 11px;
+    }
+  }
+
+  /* REDUCED MOTION */
+
+  @media (prefers-reduced-motion: reduce) {
+    .usp-card {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,518 @@
+
+---
+---
+
+<section class="hero" id="home">
+
+  <img
+    class="hero-image"
+    src="/images/hero/forest-trails-hero.webp"
+    alt="Aerial view of Paranjape Forest Trails Bhugaon"
+    fetchpriority="high"
+  />
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-container">
+
+    <!-- LEFT: PROJECT INTRODUCTION -->
+    <div class="hero-content">
+
+      <h1>
+        Paranjape
+        <span>Forest Trails <em>Bhugaon</em></span>
+      </h1>
+
+      <h2>A Life, Naturally Elevated.</h2>
+
+      <p>
+        A thoughtfully planned township where nature, space
+        and everyday living come together.
+      </p>
+
+      <a href="#enquiry" class="hero-cta">
+        <span>BOOK YOUR FREE SITE VISIT</span>
+      </a>
+
+    </div>
+
+    <!-- RIGHT: ARCH-SHAPED PROPERTY CARD -->
+    <aside class="property-card">
+
+      <div class="card-inner">
+
+        <!-- Botanical illustration -->
+        <svg
+          class="botanical"
+          viewBox="0 0 150 115"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M12 100 C48 76 77 47 127 8" stroke="#A99A72" stroke-width="1.1"/>
+          <path d="M39 81 C23 63 20 49 24 40 C39 46 46 61 39 81Z" stroke="#A99A72" stroke-width="1"/>
+          <path d="M39 81 L24 40" stroke="#A99A72" stroke-width=".7"/>
+          <path d="M60 64 C43 46 44 32 51 23 C65 34 69 49 60 64Z" stroke="#A99A72" stroke-width="1"/>
+          <path d="M60 64 L51 23" stroke="#A99A72" stroke-width=".7"/>
+          <path d="M82 46 C67 29 70 15 78 8 C91 20 94 34 82 46Z" stroke="#A99A72" stroke-width="1"/>
+          <path d="M82 46 L78 8" stroke="#A99A72" stroke-width=".7"/>
+          <path d="M101 29 C97 12 106 3 117 2 C122 17 116 27 101 29Z" stroke="#A99A72" stroke-width="1"/>
+          <path d="M101 29 L117 2" stroke="#A99A72" stroke-width=".7"/>
+        </svg>
+
+        <div class="card-content">
+
+          <span class="project-name">EVERGLADES</span>
+
+          <h3>H1H2</h3>
+
+          <div class="card-divider"></div>
+
+          <div class="property-details">
+
+            <div class="detail">
+              <span>CONFIGURATION</span>
+              <strong>2 BHK</strong>
+            </div>
+
+            <div class="detail">
+              <span>CARPET AREA</span>
+              <strong>760 <small>sq. ft.</small></strong>
+            </div>
+
+          </div>
+
+          <div class="price-area">
+            <span class="price-label">STARTING PRICE</span>
+
+            <div class="price">
+              <span>₹</span>70 <small>L*</small>
+            </div>
+          </div>
+
+          <!-- BOLD RESIDENCES CTA -->
+          <a href="#projects" class="card-cta">
+            <span>EXPLORE RESIDENCES</span>
+          </a>
+
+          <p class="disclaimer">*Terms and conditions apply.</p>
+
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: calc(100svh - 80px);
+    min-height: 680px;
+    max-height: 1100px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #20372b;
+  }
+
+  /* BACKGROUND */
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 48%;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(13, 30, 22, .84) 0%,
+        rgba(13, 30, 22, .68) 40%,
+        rgba(13, 30, 22, .34) 75%,
+        rgba(13, 30, 22, .18) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(13, 30, 22, .25),
+        transparent 55%
+      );
+  }
+
+  /* MAIN LAYOUT */
+  .hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 60px 7%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(250px, .7fr);
+    align-items: center;
+    gap: 55px;
+  }
+
+  /* PROJECT CONTENT */
+  .hero-content {
+    max-width: 1000px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    color: #f8f6ef;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(62px, 6.4vw, 98px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -3.5px;
+  }
+
+  .hero h1 span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero h1 em {
+    color: #e5d3ae;
+    font-style: italic;
+  }
+
+  .hero h2 {
+    margin: 25px 0 12px;
+    color: #e5d3ae;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(25px, 2.5vw, 34px);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .hero-content > p {
+    max-width: 480px;
+    margin: 0;
+    color: rgba(255,255,255,.88);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  /* MAIN CTA */
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    min-width: 290px;
+    margin-top: 32px;
+    padding: 19px 22px;
+    background: #e5d3ae;
+    border: 1px solid #e5d3ae;
+    color: #26382c;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: all .3s ease;
+  }
+
+  .hero-cta:hover {
+    background: transparent;
+    color: #fff;
+  }
+
+  .hero-arrow {
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  /* ARCH-SHAPED PROPERTY CARD */
+  .property-card {
+    width: 100%;
+    max-width: 270px;
+    justify-self: end;
+    padding: 7px;
+    background: #e4d8bd;
+    border-radius: 145px 145px 22px 22px;
+    box-shadow: 0 22px 55px rgba(0,0,0,.24);
+  }
+
+  .card-inner {
+    position: relative;
+    min-height: 405px;
+    padding: 105px 20px 20px;
+    overflow: hidden;
+    background: #f5f0df;
+    border: 1px solid #d4c49f;
+    border-radius: 139px 139px 16px 16px;
+  }
+
+  /* BOTANICAL DETAIL */
+  .botanical {
+    position: absolute;
+    top: 7px;
+    right: 4px;
+    width: 115px;
+    height: 95px;
+    opacity: .75;
+    pointer-events: none;
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .project-name {
+    display: block;
+    color: #596451;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2.1px;
+  }
+
+  .card-content h3 {
+    margin: 7px 0 0;
+    color: #26382c;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 37px;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .card-divider {
+    width: 100%;
+    height: 1px;
+    margin: 17px auto;
+    background: #d6ccb6;
+  }
+
+  /* PROPERTY DETAILS */
+  .property-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .detail > span {
+    color: #777969;
+    font-family: Arial, sans-serif;
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+  }
+
+  .detail strong {
+    color: #26382c;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .detail small {
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    color: #777969;
+  }
+
+  /* PRICE */
+  .price-area {
+    margin-top: 19px;
+    padding-top: 13px;
+    border-top: 1px solid #d6ccb6;
+  }
+
+  .price-label {
+    color: #777969;
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+  }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    margin-top: 5px;
+    color: #9a804d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 43px;
+    font-weight: 400;
+    letter-spacing: -1.8px;
+  }
+
+  .price > span {
+    margin-right: 2px;
+    font-size: 25px;
+  }
+
+  .price small {
+    margin-left: 5px;
+    font-size: 19px;
+    font-style: italic;
+  }
+
+  /* PREMIUM BOLD PILL CTA */
+  .card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px 12px;
+  border: 1px solid #a58b50;
+  border-radius: 30px;
+  background: #a58b50;
+  color: #fffaf0;
+  text-decoration: none;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  transition: all .3s ease;
+}
+
+.card-cta:hover {
+  background: #26382c;
+  border-color: #26382c;
+  color: #fffaf0;
+}
+
+  .card-arrow {
+    font-size: 16px;
+    font-weight: 800;
+    transition: transform .3s ease;
+  }
+
+  .card-cta:hover .card-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .disclaimer {
+    margin: 9px 0 0;
+    color: #858575;
+    font-family: Arial, sans-serif;
+    font-size: 7px;
+  }
+
+  /* LAPTOP */
+  @media (max-width: 1200px) {
+    .hero-container {
+      gap: 30px;
+      padding-left: 5%;
+      padding-right: 5%;
+    }
+
+    .hero h1 {
+      font-size: clamp(55px, 6.2vw, 78px);
+      letter-spacing: -2.5px;
+    }
+
+    .property-card {
+      max-width: 250px;
+    }
+  }
+
+  /* TABLET */
+  @media (max-width: 900px) {
+    .hero {
+      height: auto;
+      min-height: 0;
+      max-height: none;
+    }
+
+    .hero-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 70px 7%;
+    }
+
+    .hero h1 {
+      font-size: clamp(55px, 8vw, 78px);
+    }
+
+    .hero h1 span {
+      white-space: normal;
+    }
+
+    .property-card {
+      justify-self: start;
+      max-width: 260px;
+    }
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .hero-container {
+      padding: 55px 7%;
+      gap: 35px;
+    }
+
+    .hero-image {
+      object-position: 58% center;
+    }
+
+    .hero-overlay {
+      background: rgba(13,30,22,.76);
+    }
+
+    .hero h1 {
+      font-size: clamp(43px, 10vw, 57px);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+    }
+
+    .hero h2 {
+      margin-top: 19px;
+      font-size: 24px;
+    }
+
+    .hero-content > p {
+      font-size: 13px;
+    }
+
+    .hero-cta {
+      min-width: 0;
+      width: fit-content;
+      padding: 17px;
+      gap: 20px;
+      font-size: 9px;
+    }
+
+    .property-card {
+      max-width: 250px;
+      justify-self: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-cta,
+    .card-cta,
+    .card-arrow {
+      transition: none;
+    }
+  }
+</style>

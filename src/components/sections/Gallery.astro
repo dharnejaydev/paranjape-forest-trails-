@@ -1,0 +1,510 @@
+
+---
+const slides = [
+  {
+    image: "/images/gallery/township-aerial.jpg",
+    alt: "Aerial view of Forest Trails township",
+    eyebrow: "THE TOWNSHIP",
+    title: "A world shaped by nature.",
+    description: "Discover a thoughtfully envisioned way of living.",
+  },
+  {
+    image: "/images/gallery/residential-architecture.jpg",
+    alt: "Forest Trails residential architecture",
+    eyebrow: "THE RESIDENCES",
+    title: "Space to live beautifully.",
+    description: "Contemporary homes in a setting inspired by nature.",
+  },
+  {
+    image: "/images/gallery/swimming-pool.jpg",
+    alt: "Swimming pool at Forest Trails",
+    eyebrow: "THE LIFESTYLE",
+    title: "Every day, a little extraordinary.",
+    description: "Thoughtful spaces for leisure, wellness and connection.",
+  },
+  {
+    image: "/images/gallery/landscape.jpg",
+    alt: "Landscaped green spaces at Forest Trails",
+    eyebrow: "LIFE OUTDOORS",
+    title: "Closer to the natural world.",
+    description: "A landscape that makes room to breathe.",
+  },
+  {
+    image: "/images/gallery/lifestyle-club.jpg",
+    alt: "Lifestyle club at Forest Trails",
+    eyebrow: "THE COMMUNITY",
+    title: "More moments. More memories.",
+    description: "A community designed around the way you want to live.",
+  },
+];
+---
+
+<section class="gallery-section" id="gallery">
+  <div class="gallery-frame">
+
+    <!-- GALLERY HEADING -->
+    <div class="gallery-heading">
+      <h2>
+        An Address Where Nature Meets the Art of Living
+        <span>Paranjape Forest Trails Bhugaon</span>
+      </h2>
+    </div>
+
+    <div class="gallery-slider" data-gallery-slider>
+      {slides.map((slide, index) => (
+        <article class:list={["gallery-slide", { active: index === 0 }]}>
+          <img
+            src={slide.image}
+            alt={slide.alt}
+            loading={index === 0 ? "eager" : "lazy"}
+          />
+
+          <div class="gallery-shade"></div>
+
+          <div class="gallery-copy">
+            <span class="gallery-eyebrow">{slide.eyebrow}</span>
+            <h2>{slide.title}</h2>
+            <p>{slide.description}</p>
+          </div>
+        </article>
+      ))}
+
+      <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M19 12H5M12 5L5 12L12 19" />
+        </svg>
+      </button>
+
+      <button class="gallery-arrow gallery-next" type="button" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12H19M12 5L19 12L12 19" />
+        </svg>
+      </button>
+
+      <div class="gallery-counter">
+        <span data-current>01</span>
+        <span class="counter-line"></span>
+        <span>0{slides.length}</span>
+      </div>
+    </div>
+
+    <!-- SEO CONTENT -->
+    <div class="gallery-seo-copy">
+      <p>
+       Discover Paranjape Forest Trails Bhugaon, a thoughtfully planned ForestTrails Township where nature meets modern living.
+      </p>
+    </div>
+
+    <div class="gallery-cta">
+      <a href="#enquiry" class="gallery-button">
+        BOOK YOUR FREE SITE VISIT
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-gallery-slider]").forEach((slider) => {
+    const slides = Array.from(slider.querySelectorAll(".gallery-slide"));
+    const previous = slider.querySelector(".gallery-prev");
+    const next = slider.querySelector(".gallery-next");
+    const current = slider.querySelector("[data-current]");
+
+    let activeIndex = 0;
+
+    function showSlide(index) {
+      activeIndex = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === activeIndex);
+      });
+
+      if (current) {
+        current.textContent = String(activeIndex + 1).padStart(2, "0");
+      }
+    }
+
+    previous?.addEventListener("click", () => showSlide(activeIndex - 1));
+    next?.addEventListener("click", () => showSlide(activeIndex + 1));
+  });
+</script>
+
+<style>
+  .gallery-section {
+    padding: 38px 0 70px;
+    background: #f7f6f2;
+  }
+
+  .gallery-frame {
+    width: 96%;
+    max-width: 1800px;
+    margin: 0 auto;
+    border: 1px solid #e3e0d7;
+    background: #fff;
+  }
+
+  /* PREMIUM GALLERY HEADING */
+
+  .gallery-heading {
+    padding: 30px 42px 25px;
+    background: #f7f6f2;
+  }
+
+  .gallery-heading h2 {
+    max-width: 1050px;
+    margin: 0;
+    color: #252820;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3vw, 46px);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -1px;
+  }
+
+  .gallery-heading h2 span {
+    display: block;
+    margin-top: 2px;
+    color: #89977e;
+    font-style: italic;
+  }
+
+  .gallery-slider {
+    position: relative;
+    height: min(49vw, 690px);
+    min-height: 430px;
+    overflow: hidden;
+    background: #253b2d;
+  }
+
+  .gallery-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+
+  .gallery-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+
+  .gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.025);
+    transition: transform 6s ease;
+  }
+
+  .gallery-slide.active img {
+    transform: scale(1);
+  }
+
+  .gallery-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(10, 22, 15, 0.56) 0%,
+        rgba(10, 22, 15, 0.22) 43%,
+        rgba(10, 22, 15, 0.02) 80%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(10, 22, 15, 0.48) 0%,
+        transparent 55%
+      );
+  }
+
+  /* PREMIUM IMAGE TEXT */
+
+  .gallery-copy {
+    position: absolute;
+    z-index: 2;
+    left: 6%;
+    bottom: 12%;
+    max-width: 650px;
+    color: #fff;
+  }
+
+  .gallery-eyebrow {
+    display: block;
+    margin-bottom: 20px;
+    color: #e2cfaa;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3.5px;
+  }
+
+  .gallery-copy h2 {
+    max-width: 650px;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: clamp(44px, 5.4vw, 76px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -1.8px;
+    text-wrap: balance;
+  }
+
+  .gallery-copy p {
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.88);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    letter-spacing: 0.2px;
+  }
+
+  /* NAVIGATION */
+
+  .gallery-arrow {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .gallery-arrow:hover {
+    background: #fff;
+    color: #214532;
+  }
+
+  .gallery-arrow svg {
+    width: 23px;
+    height: 23px;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gallery-prev {
+    left: 28px;
+  }
+
+  .gallery-next {
+    right: 28px;
+  }
+
+  /* IMAGE COUNTER */
+
+  .gallery-counter {
+    position: absolute;
+    z-index: 3;
+    right: 6%;
+    bottom: 34px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .counter-line {
+    width: 38px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.65);
+  }
+
+  /* SEO CONTENT */
+
+  .gallery-seo-copy {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 28px 25px 0;
+    text-align: center;
+  }
+
+  .gallery-seo-copy p {
+    margin: 0;
+    color: #777b71;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.9;
+    letter-spacing: 0.1px;
+  }
+
+  .gallery-seo-copy strong {
+    color: #344b39;
+    font-weight: 700;
+  }
+
+  /* CTA */
+
+  .gallery-cta {
+    display: flex;
+    justify-content: center;
+    padding: 35px 20px;
+  }
+
+  .gallery-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 290px;
+    padding: 20px 32px;
+    background: #25211e;
+    border: 1px solid #25211e;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .gallery-button:hover {
+    background: #fff;
+    color: #25211e;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 900px) {
+    .gallery-slider {
+      height: 58vw;
+      min-height: 390px;
+    }
+
+    .gallery-copy {
+      max-width: 500px;
+    }
+
+    .gallery-arrow {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 600px) {
+    .gallery-section {
+      padding: 20px 0 45px;
+    }
+
+    .gallery-frame {
+      width: 94%;
+    }
+
+    .gallery-heading {
+      padding: 25px 20px 20px;
+    }
+
+    .gallery-heading h2 {
+      font-size: 30px;
+      line-height: 1.18;
+      letter-spacing: -0.6px;
+    }
+
+    .gallery-slider {
+      height: 590px;
+      min-height: 0;
+    }
+
+    .gallery-slide img {
+      object-position: center;
+    }
+
+    .gallery-shade {
+      background:
+        linear-gradient(
+          0deg,
+          rgba(10, 22, 15, 0.75) 0%,
+          rgba(10, 22, 15, 0.2) 65%,
+          rgba(10, 22, 15, 0.12) 100%
+        );
+    }
+
+    .gallery-copy {
+      right: 25px;
+      bottom: 85px;
+      left: 25px;
+    }
+
+    .gallery-eyebrow {
+      margin-bottom: 15px;
+      font-size: 9px;
+      letter-spacing: 2.5px;
+    }
+
+    .gallery-copy h2 {
+      font-size: clamp(39px, 10vw, 54px);
+    }
+
+    .gallery-copy p {
+      margin-top: 13px;
+      font-size: 12px;
+    }
+
+    .gallery-arrow {
+      top: 48%;
+      width: 40px;
+      height: 40px;
+    }
+
+    .gallery-prev {
+      left: 13px;
+    }
+
+    .gallery-next {
+      right: 13px;
+    }
+
+    .gallery-counter {
+      right: 22px;
+      bottom: 22px;
+    }
+
+    .gallery-seo-copy {
+      padding: 22px 18px 0;
+    }
+
+    .gallery-seo-copy p {
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .gallery-cta {
+      padding: 24px 15px;
+    }
+
+    .gallery-button {
+      width: 100%;
+      min-width: 0;
+      padding: 18px 15px;
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-slide,
+    .gallery-slide img,
+    .gallery-arrow,
+    .gallery-button {
+      transition: none;
+    }
+  }
+</style>

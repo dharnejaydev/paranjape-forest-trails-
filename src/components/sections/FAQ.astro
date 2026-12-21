@@ -1,0 +1,324 @@
+
+---
+const faqs = [
+  {
+    question: "Is Paranjape Forest Trails Bhugaon registered under MahaRERA?",
+    answer:
+      "Paranjape Forest Trails Bhugaon is a residential township development. The relevant MahaRERA registration details should be checked for the specific project or phase before booking. Buyers are advised to verify the registration on the official MahaRERA website.",
+  },
+  {
+    question: "What types of residences are available in ForestTrails Township?",
+    answer:
+      "ForestTrails Township offers a range of residential options across its developments, including multi-storey apartments, luxury villaments and independent villas. Configurations and availability vary by development.",
+  },
+  {
+    question: "Where is Paranjape Forest Trails Bhugaon located?",
+    answer:
+      "Paranjape Forest Trails Bhugaon is located on Paud Road, Bhugaon, Pune West – 412115, opposite Manas Lake. The location is along Pune's western corridor, beyond Chandani Chowk and Bavdhan, towards Mulshi and Pirangut.",
+  },
+  {
+    question: "What lifestyle amenities does ForestTrails Township offer?",
+    answer:
+      "ForestTrails Township brings together a variety of lifestyle experiences, including:\n\n• The Cliff Lifestyle Club – a multi-level clubhouse featuring fine dining, a banquet hall, spa facilities and an amphitheatre.\n• Sports & Fitness – swimming pool, equestrian centre, mountain biking, archery, tennis and badminton courts, a gym and outdoor activity spaces.\n• Everyday Convenience – an in-township school, shopping plaza, cafes and community facilities.\n• Nature & Greenery – open green spaces, nature trails, sensory garden, reflexology paths and outdoor seating areas.\n\nFacility availability and access may vary by development. Please confirm the details for your selected residence.",
+  },
+  {
+    question: "How large is Paranjape Forest Trails Bhugaon township?",
+    answer:
+      "Paranjape Forest Trails Bhugaon, also known as ForestTrails Township, is spread across approximately 200 acres, with the overall project area commonly described in the range of 190 to 210 acres. Please verify the exact project details with the developer.",
+  },
+];
+---
+
+<section class="faq-section" id="faq">
+  <div class="faq-container">
+
+    <!-- FAQ HEADER -->
+    <div class="faq-header">
+      <h2>
+        Frequently Asked Questions About
+        <em>Paranjape Forest Trails Bhugaon</em>
+      </h2>
+    </div>
+
+    <!-- FAQ ACCORDION -->
+    <div class="faq-layout">
+      <div class="faq-list">
+
+        {faqs.map((faq, index) => (
+          <details class="faq-item" open={index === 0}>
+            <summary>
+              <span class="faq-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <span class="faq-question">
+                {faq.question}
+              </span>
+
+              <span class="faq-toggle" aria-hidden="true"></span>
+            </summary>
+
+            <div class="faq-answer">
+              {faq.answer.split("\n").map((line) => (
+                line.trim() === "" ? (
+                  <div class="answer-space"></div>
+                ) : line.startsWith("•") ? (
+                  <p class="answer-bullet">
+                    {line.replace("•", "").trim()}
+                  </p>
+                ) : (
+                  <p>{line}</p>
+                )
+              ))}
+            </div>
+          </details>
+        ))}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    padding: 75px 0 85px;
+    background: #ffffff;
+  }
+
+  .faq-container {
+    width: 84%;
+    max-width: 1540px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+
+  .faq-header {
+    margin-bottom: 45px;
+  }
+
+  .faq-header h2 {
+    max-width: 1100px;
+    margin: 0;
+    color: #142d45;
+    font: 400 clamp(38px, 3.5vw, 58px)/1.08 Georgia, serif;
+    letter-spacing: -1.5px;
+  }
+
+  .faq-header h2 em {
+    display: block;
+    margin-top: 3px;
+    color: #142d45;
+    font-weight: 400;
+  }
+
+  /* FAQ LAYOUT */
+
+  .faq-layout {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .faq-list {
+    display: block;
+    width: 100%;
+    border-top: 1px solid #deded9;
+  }
+
+  .faq-item {
+    width: 100%;
+    border-bottom: 1px solid #deded9;
+  }
+
+  /* QUESTIONS */
+
+  .faq-item summary {
+    display: grid;
+    grid-template-columns: 60px 1fr 40px;
+    align-items: center;
+    gap: 15px;
+    min-height: 82px;
+    padding: 0 15px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-number {
+    color: #a18c66;
+    font: 400 14px Georgia, serif;
+  }
+
+  .faq-question {
+    color: #172c40;
+    font: 400 17px/1.5 Georgia, serif;
+    transition: color 0.25s ease;
+  }
+
+  .faq-item summary:hover .faq-question {
+    color: #a18a60;
+  }
+
+  /* PLUS / MINUS */
+
+  .faq-toggle {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #deded9;
+    border-radius: 50%;
+    justify-self: end;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .faq-toggle::before,
+  .faq-toggle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 1px;
+    background: #8c7955;
+    transform: translate(-50%, -50%);
+  }
+
+  .faq-toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    transition: transform 0.25s ease;
+  }
+
+  .faq-item[open] .faq-toggle {
+    background: #294532;
+    border-color: #294532;
+  }
+
+  .faq-item[open] .faq-toggle::before,
+  .faq-item[open] .faq-toggle::after {
+    background: #ffffff;
+  }
+
+  .faq-item[open] .faq-toggle::after {
+    transform: translate(-50%, -50%);
+  }
+
+  /* ANSWERS */
+
+  .faq-answer {
+    padding: 0 65px 28px 75px;
+    color: #777d73;
+    font: 13px/1.9 Arial, sans-serif;
+    animation: answerReveal 0.3s ease;
+  }
+
+  .faq-answer p {
+    margin-bottom: 8px;
+  }
+
+  .faq-answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  .answer-bullet {
+    position: relative;
+    padding-left: 14px;
+  }
+
+  .answer-bullet::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #b69a64;
+  }
+
+  .answer-space {
+    height: 8px;
+  }
+
+  @keyframes answerReveal {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* TABLET */
+
+  @media (max-width: 900px) {
+    .faq-container {
+      width: 90%;
+    }
+
+    .faq-header h2 {
+      font-size: clamp(36px, 5vw, 48px);
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 600px) {
+    .faq-section {
+      padding: 55px 0;
+    }
+
+    .faq-container {
+      width: 90%;
+    }
+
+    .faq-header {
+      margin-bottom: 32px;
+    }
+
+    .faq-header h2 {
+      font-size: clamp(32px, 8vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.8px;
+    }
+
+    .faq-item summary {
+      grid-template-columns: 27px 1fr 30px;
+      gap: 9px;
+      min-height: 75px;
+      padding: 0 3px;
+    }
+
+    .faq-question {
+      font-size: 14px;
+    }
+
+    .faq-number {
+      font-size: 12px;
+    }
+
+    .faq-toggle {
+      width: 29px;
+      height: 29px;
+    }
+
+    .faq-answer {
+      padding: 0 8px 22px 36px;
+      font-size: 11px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-answer {
+      animation: none;
+    }
+  }
+</style>

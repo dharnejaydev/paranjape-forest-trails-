@@ -1,0 +1,26 @@
+
+:root {
+  /* Brand Colors */
+  --color-forest: #123D2B;
+  --color-forest-dark: #0B281D;
+  --color-sage: #E6E7D9;
+  --color-ivory: #F5F2E9;
+  --color-earth: #B99B70;
+
+  /* Text Colors */
+  --color-heading: #1C3026;
+  --color-body: #626B62;
+  --color-white: #FFFFFF;
+
+  /* Typography */
+  --font-heading: Georgia, serif;
+  --font-body: Arial, sans-serif;
+
+  /* Layout */
+  --container-width: 1280px;
+  --section-padding: 100px;
+
+  /* Effects */
+  --transition: 0.3s ease;
+  --radius: 8px;
+}

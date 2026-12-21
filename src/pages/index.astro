@@ -1,33 +1,46 @@
 
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-
-import Hero from "../components/Hero.astro";
-import ProjectStats from "../components/ProjectStats.astro";
-import Overview from "../components/Overview.astro";
-import ProjectCollection from "../components/ProjectCollection.astro";
-import FloorPlans from "../components/FloorPlans.astro";
-import Amenities from "../components/Amenities.astro";
-import Location from "../components/Location.astro";
-import LeadForm from "../components/LeadForm.astro";
+import Header from "../components/layout/Header.astro";
+import Hero from "../components/sections/Hero.astro";
+import WhyChooseUs from "../components/sections/WhyChooseUs.astro";
+import Overview from "../components/sections/Overview.astro";
+import Pricing from "../components/sections/Pricing.astro";
+import Amenities from "../components/sections/Amenities.astro";
+import ProjectHighlights from "../components/sections/ProjectHighlights.astro";
+import Gallery from "../components/sections/Gallery.astro";
+import Location from "../components/sections/Location.astro";
+import FAQ from "../components/sections/FAQ.astro";
+import Enquiry from "../components/sections/Enquiry.astro";
+import Footer from "../components/sections/Footer.astro";
 ---
 
-<MainLayout
-  title="Paranjape Forest Trails Bhugaon | Premium Residences in Pune"
-  description="Explore Paranjape Forest Trails in Bhugaon, Pune. Discover premium apartments, luxury villas, lifestyle amenities and residential choices. Enquire for project details and a site visit."
->
-
+<MainLayout>
+  <Header />
   <Hero />
-  <ProjectStats />
-  <Overview />
 
-  <ProjectCollection />
-  <FloorPlans />
+  <main>
 
-  <Amenities />
+    <WhyChooseUs />
+    <Overview />
+    <Pricing />
+    <Amenities />
+    <ProjectHighlights />
+    <Gallery />
+    <Location />
+    <FAQ />
+    <Enquiry />
+  </main>
 
-  <Location />
-
-  <LeadForm />
+  <!-- FOOTER OUTSIDE MAIN -->
+  <Footer />
 
 </MainLayout>
+
+<style>
+  #home {
+    min-height: 80vh;
+    padding: 100px 8%;
+    background: #ffffff;
+  }
+</style>

@@ -1,0 +1,482 @@
+
+---
+const projects = [
+  {
+    name: "Everglades",
+    configurations: ["1 BHK", "2 BHK", "1+1 BHK"],
+  },
+  {
+    name: "The Canopy",
+    configurations: ["2 BHK", "3 BHK"],
+  },
+  {
+    name: "The Highgardens",
+    configurations: ["2 BHK", "2+2 BHK", "3 BHK"],
+  },
+  {
+    name: "The Cove",
+    configurations: ["Twin Villa"],
+  },
+  {
+    name: "KDPL – Misty Green",
+    configurations: ["Plot"],
+  },
+  {
+    name: "The Rivolo",
+    configurations: ["Villa"],
+  },
+];
+---
+
+<section class="enquiry-section" id="enquiry">
+  <div class="enquiry-layout">
+
+    <!-- LEFT CONTENT -->
+    <div class="enquiry-intro">
+      <span class="eyebrow">PARANJAPE FOREST TRAILS BHUGAON, PUNE</span>
+
+      <h2>
+        A LIFE CLOSER<br />
+        TO <span>NATURE.</span><br />
+        A HOME THAT<br />
+        FEELS <em>YOURS.</em>
+      </h2>
+
+      <p class="intro-description">
+        Discover Paranjape Forest Trails Bhugaon, a thoughtfully
+        planned ForestTrails Township where nature, space and
+        everyday living come together.
+      </p>
+
+      <div class="intro-bottom">
+        <span class="intro-line"></span>
+        <span>YOUR JOURNEY HOME BEGINS HERE</span>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="enquiry-form-panel">
+      <div class="form-heading">
+        <span class="eyebrow">LET'S CONNECT</span>
+        <h3>Discover Your Perfect Home.</h3>
+        <p>Tell us what you're looking for. We'll help you with the details.</p>
+      </div>
+
+      <form class="enquiry-form" id="forest-enquiry-form">
+
+        <div class="form-field full-width">
+          <label for="enquiry-name">FULL NAME</label>
+          <input
+            type="text"
+            id="enquiry-name"
+            name="name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="enquiry-phone">MOBILE NUMBER</label>
+
+            <div class="phone-input">
+              <span>+91</span>
+              <input
+                type="tel"
+                id="enquiry-phone"
+                name="phone"
+                placeholder="10-digit mobile number"
+                inputmode="numeric"
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                autocomplete="tel-national"
+                required
+              />
+            </div>
+
+            <small>Enter your 10-digit mobile number</small>
+          </div>
+
+          <div class="form-field">
+            <label for="enquiry-project">PROJECT INTERESTED IN</label>
+
+            <select id="enquiry-project" name="project" required>
+              <option value="" selected disabled>Select a project</option>
+
+              {projects.map((project) => (
+                <option value={project.name}>{project.name}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field full-width">
+          <label for="enquiry-configuration">
+            PREFERRED CONFIGURATION
+          </label>
+
+          <select
+            id="enquiry-configuration"
+            name="configuration"
+            required
+            disabled
+          >
+            <option value="" selected disabled>
+              Select a project first
+            </option>
+          </select>
+        </div>
+
+        <button type="submit" class="enquiry-submit">
+          <span>REQUEST A CALL BACK</span>
+        </button>
+
+        <p class="privacy-note">
+          Your information is safe with us and will only be used to respond
+          to your enquiry.
+        </p>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const projects = [
+    { name: "Everglades", configurations: ["1 BHK", "2 BHK", "1+1 BHK"] },
+    { name: "The Canopy", configurations: ["2 BHK", "3 BHK"] },
+    { name: "The Highgardens", configurations: ["2 BHK", "2+2 BHK", "3 BHK"] },
+    { name: "The Cove", configurations: ["Twin Villa"] },
+    { name: "KDPL – Misty Green", configurations: ["Plot"] },
+    { name: "The Rivolo", configurations: ["Villa"] },
+  ];
+
+  const projectSelect = document.querySelector("#enquiry-project");
+  const configurationSelect = document.querySelector("#enquiry-configuration");
+
+  if (projectSelect && configurationSelect) {
+    projectSelect.addEventListener("change", () => {
+      const selectedProject = projects.find(
+        (project) => project.name === projectSelect.value
+      );
+
+      configurationSelect.innerHTML =
+        '<option value="" selected disabled>Select configuration</option>';
+
+      if (!selectedProject) {
+        configurationSelect.disabled = true;
+        return;
+      }
+
+      selectedProject.configurations.forEach((configuration) => {
+        const option = document.createElement("option");
+        option.value = configuration;
+        option.textContent = configuration;
+        configurationSelect.appendChild(option);
+      });
+
+      configurationSelect.disabled = false;
+    });
+  }
+</script>
+
+<style>
+  .enquiry-section {
+    padding: 70px 4%;
+    background: #fff;
+    font-family: Arial, sans-serif;
+  }
+
+  .enquiry-layout {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    max-width: 1500px;
+    margin: 0 auto;
+    border: 1px solid #e8e3df;
+    min-height: 540px;
+  }
+
+  /* LEFT CONTENT */
+
+  .enquiry-intro {
+    background: #f7f3ed;
+    padding: 75px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #e8e3df;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #65745c;
+  }
+
+  .enquiry-intro h2 {
+    margin: 36px 0 25px;
+    color: #20271e;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(43px, 4.5vw, 68px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -2.5px;
+  }
+
+  .enquiry-intro h2 span {
+    color: #526b48;
+  }
+
+  .enquiry-intro h2 em {
+    color: #8b7956;
+    font-weight: 400;
+  }
+
+  .intro-description {
+    max-width: 340px;
+    color: #77766f;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .intro-bottom {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 55px;
+    color: #77766f;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+  }
+
+  .intro-line {
+    width: 38px;
+    height: 1px;
+    background: #8b7956;
+  }
+
+  /* FORM PANEL */
+
+  .enquiry-form-panel {
+    background: #fffefd;
+    padding: 75px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .form-heading {
+    padding-bottom: 27px;
+    border-bottom: 1px solid #e9e5df;
+    margin-bottom: 29px;
+  }
+
+  .form-heading h3 {
+    margin: 19px 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    color: #242820;
+  }
+
+  .form-heading p {
+    margin: 0;
+    font-size: 12px;
+    color: #88877f;
+    line-height: 1.7;
+  }
+
+  .enquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .form-field label {
+    color: #45483f;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .form-field input,
+  .form-field select {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid #dedbd5;
+    border-radius: 0;
+    background: #fff;
+    color: #30332d;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus {
+    border-color: #66795b;
+  }
+
+  .form-field input::placeholder {
+    color: #aaa9a3;
+  }
+
+  .form-field select:disabled {
+    color: #77766f;
+    background: #fff;
+    cursor: not-allowed;
+  }
+
+  .phone-input {
+    display: flex;
+    height: 49px;
+    border: 1px solid #dedbd5;
+  }
+
+  .phone-input:focus-within {
+    border-color: #66795b;
+  }
+
+  .phone-input span {
+    display: flex;
+    align-items: center;
+    padding: 0 13px;
+    border-right: 1px solid #dedbd5;
+    color: #30332d;
+    font-size: 12px;
+  }
+
+  .phone-input input {
+    height: 100%;
+    border: 0;
+    min-width: 0;
+  }
+
+  .phone-input input:focus {
+    border: 0;
+  }
+
+  .form-field small {
+    color: #aaa9a3;
+    font-size: 9px;
+  }
+
+  /* SUBMIT BUTTON */
+
+  .enquiry-submit {
+    width: 100%;
+    min-height: 59px;
+    padding: 0 22px;
+    border: 0;
+    background: #344632;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: background 0.25s ease;
+  }
+
+  .enquiry-submit:hover {
+    background: #263725;
+  }
+
+  .submit-arrow {
+    position: absolute;
+    right: 23px;
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  .privacy-note {
+    margin: -9px 0 0;
+    color: #aaa9a3;
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  /* TABLET */
+
+  @media (max-width: 850px) {
+    .enquiry-section {
+      padding: 40px 4%;
+    }
+
+    .enquiry-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .enquiry-intro {
+      padding: 55px 8%;
+      border-right: 0;
+      border-bottom: 1px solid #e8e3df;
+    }
+
+    .enquiry-intro h2 {
+      font-size: clamp(44px, 9vw, 65px);
+    }
+
+    .intro-bottom {
+      margin-top: 30px;
+    }
+
+    .enquiry-form-panel {
+      padding: 50px 8%;
+    }
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 540px) {
+    .enquiry-section {
+      padding: 25px 4%;
+    }
+
+    .enquiry-intro {
+      padding: 42px 7%;
+    }
+
+    .enquiry-intro h2 {
+      font-size: 44px;
+      letter-spacing: -1.8px;
+    }
+
+    .enquiry-form-panel {
+      padding: 40px 7%;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+      gap: 23px;
+    }
+
+    .form-heading h3 {
+      font-size: 31px;
+    }
+  }
+</style>
