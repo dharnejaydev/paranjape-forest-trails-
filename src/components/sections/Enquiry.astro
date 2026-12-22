@@ -44,7 +44,7 @@ const projects = [
 
       <p class="intro-description">
         Discover Paranjape Forest Trails Bhugaon, a thoughtfully
-        planned ForestTrails Township where nature, space and
+        planned Forest Trails Township where nature, space and
         everyday living come together.
       </p>
 
@@ -454,29 +454,200 @@ const projects = [
 
   @media (max-width: 540px) {
     .enquiry-section {
-      padding: 25px 4%;
+      padding: 22px 4%;
     }
 
+    .enquiry-layout {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      border: 1px solid #e8e3df;
+    }
+
+    /* INTRO PANEL */
     .enquiry-intro {
-      padding: 42px 7%;
+      padding: 38px 7% 30px;
+      align-items: center;
+      text-align: center;
+      border-right: 0;
+      border-bottom: 1px solid #e8e3df;
+    }
+
+    .enquiry-intro .eyebrow {
+      font-size: 8px;
+      line-height: 1.6;
+      letter-spacing: 1.8px;
+      text-align: center;
     }
 
     .enquiry-intro h2 {
-      font-size: 44px;
-      letter-spacing: -1.8px;
+      margin: 23px 0 17px;
+      font-size: clamp(35px, 9vw, 43px);
+      line-height: 1.08;
+      letter-spacing: -1.7px;
+      text-align: center;
     }
 
+    .intro-description {
+      max-width: 340px;
+      margin: 0 auto;
+      font-size: 12px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .intro-bottom {
+      justify-content: center;
+      gap: 10px;
+      margin-top: 25px;
+      font-size: 7px;
+      letter-spacing: 1.3px;
+      text-align: center;
+    }
+
+    .intro-line {
+      width: 25px;
+      flex-shrink: 0;
+    }
+
+    /* FORM PANEL */
     .enquiry-form-panel {
-      padding: 40px 7%;
+      padding: 32px 7% 30px;
+      background: #fffefd;
     }
 
-    .form-grid {
-      grid-template-columns: 1fr;
-      gap: 23px;
+    .form-heading {
+      padding-bottom: 20px;
+      margin-bottom: 23px;
+      text-align: center;
+    }
+
+    .form-heading .eyebrow {
+      text-align: center;
     }
 
     .form-heading h3 {
-      font-size: 31px;
+      margin: 13px 0 8px;
+      font-size: clamp(26px, 7vw, 31px);
+      line-height: 1.2;
+      letter-spacing: -.7px;
+      text-align: center;
+    }
+
+    .form-heading p {
+      max-width: 300px;
+      margin: 0 auto;
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .enquiry-form {
+      gap: 19px;
+    }
+
+    .form-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 19px;
+    }
+
+    .form-field {
+      gap: 8px;
+    }
+
+    .form-field label {
+      font-size: 8px;
+      letter-spacing: 1.2px;
+    }
+
+    .form-field input,
+    .form-field select {
+      height: 50px;
+      padding: 0 13px;
+      font-size: 12px;
+      border-radius: 2px;
+    }
+
+    .phone-input {
+      height: 50px;
+    }
+
+    .phone-input span {
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    .phone-input input {
+      width: 100%;
+      padding-left: 11px;
+    }
+
+    .form-field small {
+      font-size: 9px;
+      line-height: 1.4;
+    }
+
+    .enquiry-submit {
+      min-height: 54px;
+      padding: 0 15px;
+      font-size: 9px;
+      letter-spacing: 1.2px;
+    }
+
+    .privacy-note {
+      margin: -5px 0 0;
+      font-size: 9px;
+      line-height: 1.65;
+      text-align: center;
     }
   }
+
+  /* SMALL PHONES */
+  @media (max-width: 380px) {
+    .enquiry-section {
+      padding: 18px 3%;
+    }
+
+    .enquiry-intro {
+      padding: 32px 6% 26px;
+    }
+
+    .enquiry-intro h2 {
+      font-size: 35px;
+      letter-spacing: -1.4px;
+    }
+
+    .intro-description {
+      font-size: 11px;
+    }
+
+    .intro-bottom {
+      font-size: 6.5px;
+      letter-spacing: 1px;
+    }
+
+    .enquiry-form-panel {
+      padding: 27px 6%;
+    }
+
+    .form-heading h3 {
+      font-size: 26px;
+    }
+  }
+
+.enquiry-intro {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.enquiry-intro h2,
+.intro-description {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.intro-bottom {
+  justify-content: flex-start;
+  text-align: left;
+}
 </style>

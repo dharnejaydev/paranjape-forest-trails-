@@ -1,3 +1,4 @@
+
 ---
 ---
 
@@ -19,7 +20,7 @@
 
         <p>
           Discover Paranjape Forest Trails Bhugaon, a thoughtfully planned
-          ForestTrails Township in Bhugaon, Pune, Maharashtra, India.
+          Forest Trails Township in Bhugaon, Pune, Maharashtra, India.
         </p>
       </div>
 
@@ -44,18 +45,18 @@
         <h3>Let's connect.</h3>
 
         <p>
-          Interested in Paranjape Forest Trails Bhugaon ?
+          Interested in Paranjape Forest Trails Bhugaon?
           Connect with our team to know more about the project.
         </p>
 
         <a href="#enquiry" class="contact-button">
-          ENQUIRE NOW 
+          ENQUIRE NOW
+          <span>→</span>
         </a>
       </div>
 
     </div>
   </section>
-
 
   <!-- RERA AND DISCLAIMER -->
   <section class="footer-information">
@@ -74,7 +75,6 @@
         </div>
       </div>
 
-
       <!-- STRATEGIC PARTNER -->
       <div class="information-column partner-rera">
         <span class="eyebrow">STRATEGIC PARTNER</span>
@@ -90,11 +90,10 @@
 
           <div class="partner-text">
             <span>AGENT REGISTRATION NUMBER</span>
-            <strong>To be updated</strong>
+            <strong>A031262400296</strong>
           </div>
         </div>
       </div>
-
 
       <!-- DISCLAIMER -->
       <div class="information-column disclaimer">
@@ -117,7 +116,6 @@
     </div>
   </section>
 
-
   <!-- BOTTOM BAR -->
   <section class="footer-bottom">
     <div class="footer-container bottom-content">
@@ -137,8 +135,11 @@
 
 </footer>
 
-
 <style>
+  /* =====================================
+     BASE FOOTER
+  ===================================== */
+
   .site-footer {
     width: 100%;
     background: #ffffff;
@@ -152,7 +153,9 @@
     margin: 0 auto;
   }
 
-  /* MAIN FOOTER */
+  /* =====================================
+     MAIN FOOTER
+  ===================================== */
 
   .footer-main {
     padding: 75px 0 65px;
@@ -207,7 +210,9 @@
     font-weight: 400;
   }
 
-  /* QUICK LINKS */
+  /* =====================================
+     QUICK LINKS
+  ===================================== */
 
   .quick-links {
     display: grid;
@@ -228,7 +233,9 @@
     color: #344632;
   }
 
-  /* CONTACT */
+  /* =====================================
+     CONTACT
+  ===================================== */
 
   .footer-contact p {
     max-width: 300px;
@@ -241,6 +248,7 @@
   .contact-button {
     display: inline-flex;
     align-items: center;
+    justify-content: space-between;
     gap: 28px;
     padding: 16px 22px;
     background: #344632;
@@ -260,7 +268,9 @@
     font-size: 16px;
   }
 
-  /* INFORMATION BAND */
+  /* =====================================
+     INFORMATION BAND
+  ===================================== */
 
   .footer-information {
     padding: 38px 0;
@@ -280,7 +290,7 @@
     min-width: 0;
   }
 
-  /* PROJECT RERA STRIP */
+  /* PROJECT RERA */
 
   .rera-image {
     width: 100%;
@@ -349,7 +359,9 @@
     line-height: 1.9;
   }
 
-  /* COPYRIGHT */
+  /* =====================================
+     COPYRIGHT
+  ===================================== */
 
   .footer-bottom {
     background: #ffffff;
@@ -379,7 +391,9 @@
     color: #344632;
   }
 
-  /* TABLET */
+  /* =====================================
+     TABLET
+  ===================================== */
 
   @media (max-width: 1000px) {
     .footer-grid {
@@ -401,57 +415,274 @@
     }
   }
 
-  /* MOBILE */
+  /* =====================================
+     MOBILE — ALL CENTRE ALIGNED
+  ===================================== */
 
   @media (max-width: 600px) {
+
     .footer-container {
-      width: 88%;
+      width: 90%;
     }
 
+    /* MAIN FOOTER */
+
     .footer-main {
-      padding: 48px 0;
+      padding: 42px 0 38px;
     }
 
     .footer-grid {
       grid-template-columns: 1fr;
-      gap: 38px;
+      gap: 34px;
+      text-align: center;
     }
 
     .footer-brand {
       grid-column: auto;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #e9e8e0;
+      text-align: center;
     }
 
     .footer-logo {
       font-size: 27px;
+      letter-spacing: 0;
+    }
+
+    .footer-location {
+      margin-top: 10px;
+      font-size: 9px;
+      letter-spacing: 1.8px;
+    }
+
+    .footer-brand p {
+      max-width: 340px;
+      margin: 13px auto 0;
+      font-size: 12px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 8px;
+      letter-spacing: 1.8px;
+      text-align: center;
     }
 
     .footer-navigation h3,
     .footer-contact h3 {
-      font-size: 27px;
+      margin: 11px 0 16px;
+      font-size: 26px;
+      text-align: center;
+    }
+
+    /* QUICK LINKS */
+
+    .quick-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 18px;
+      text-align: center;
+    }
+
+    .quick-links a {
+      padding: 12px 4px;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    /* CONTACT PANEL */
+
+    .footer-contact {
+      padding: 22px 18px;
+      background: #f5f5ef;
+      border: 1px solid #e8e5d9;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .footer-contact h3 {
+      margin-bottom: 10px;
+    }
+
+    .footer-contact p {
+      max-width: 100%;
+      margin: 0 auto 17px;
+      font-size: 11px;
+      line-height: 1.75;
+      text-align: center;
+    }
+
+    .contact-button {
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+      gap: 15px;
+      padding: 14px 17px;
+      border-radius: 3px;
+      font-size: 9px;
+    }
+
+    /* INFORMATION BAND */
+
+    .footer-information {
+      padding: 30px 0;
     }
 
     .information-grid {
       grid-template-columns: 1fr;
-      gap: 35px;
+      gap: 27px;
+      text-align: center;
     }
 
-    .disclaimer {
-      grid-column: auto;
+    .information-column {
+      width: 100%;
+      min-width: 0;
+      text-align: center;
     }
+
+    /* PROJECT RERA */
 
     .rera-image {
-      padding: 8px;
+      width: 100%;
+      margin: 13px auto 0;
+      padding: 9px;
+      border: 1px solid #ebe8de;
+      border-radius: 8px;
     }
 
-    .bottom-content {
-      padding: 20px 0;
-      align-items: flex-start;
+    .rera-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    /* PARTNER QR */
+
+    .partner-details {
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 12px;
+      margin-top: 14px;
+      padding: 17px;
+      background: #ffffff;
+      border: 1px solid #ebe8de;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .partner-qr {
+      width: 82px;
+      height: 82px;
+      padding: 4px;
+    }
+
+    .partner-text {
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .partner-text span {
+      font-size: 8px;
+      letter-spacing: .8px;
+    }
+
+    .partner-text strong {
+      font-size: 11px;
+    }
+
+    /* DISCLAIMER */
+
+    .disclaimer {
+      padding: 18px 16px;
+      background: #ffffff;
+      border: 1px solid #ebe8de;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .disclaimer p {
+      margin-top: 11px;
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    /* COPYRIGHT */
+
+    .bottom-content {
+      min-height: 0;
+      padding: 20px 0 23px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 13px;
+    }
+
+    .bottom-content p {
+      font-size: 9px;
+      line-height: 1.6;
+      text-align: center;
     }
 
     .bottom-links {
-      gap: 22px;
+      width: 100%;
+      justify-content: center;
+      gap: 25px;
+      padding-top: 12px;
+      border-top: 1px solid #e9e8e0;
+    }
+
+    .bottom-links a {
+      font-size: 10px;
+      text-align: center;
+    }
+  }
+
+  /* =====================================
+     SMALL PHONES
+  ===================================== */
+
+  @media (max-width: 380px) {
+
+    .footer-container {
+      width: 91%;
+    }
+
+    .footer-main {
+      padding: 35px 0;
+    }
+
+    .footer-grid {
+      gap: 29px;
+    }
+
+    .footer-logo {
+      font-size: 25px;
+    }
+
+    .footer-navigation h3,
+    .footer-contact h3 {
+      font-size: 24px;
+    }
+
+    .quick-links {
+      column-gap: 14px;
+    }
+
+    .quick-links a {
+      font-size: 10px;
+    }
+
+    .footer-contact {
+      padding: 18px 14px;
+    }
+
+    .partner-qr {
+      width: 76px;
+      height: 76px;
     }
   }
 </style>

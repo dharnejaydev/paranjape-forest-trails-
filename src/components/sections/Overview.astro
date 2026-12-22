@@ -39,7 +39,7 @@ const credentials = [
         <div class="overview-description">
           <p>
             <strong>Paranjape Forest Trails Bhugaon</strong> is a thoughtfully planned
-            <strong>ForestTrails Township</strong> in Pune, bringing together contemporary
+            <strong>Forest Trails Township</strong> in Pune, bringing together contemporary
             residences and nature-inspired living.
           </p>
 
@@ -59,11 +59,13 @@ const credentials = [
       </div>
 
       <div class="overview-image">
-        <img
-          src="/images/forest-trails-overview.jpg"
-          alt="Aerial view of Paranjape Forest Trails township, Bhugaon Pune"
-        />
-        <span class="image-caption">PARANJAPE FOREST TRAILS BHUGAON, PUNE</span>
+        <div class="image-paper">
+          <img
+            src="/images/forest-trails-overview.jpg"
+            alt="Aerial view of Paranjape Forest Trails township, Bhugaon Pune"
+          />
+          <span class="image-caption">PARANJAPE FOREST TRAILS BHUGAON, PUNE</span>
+        </div>
       </div>
 
     </div>
@@ -158,7 +160,7 @@ const credentials = [
     Backed by the legacy of Paranjape Schemes,
     <strong>Paranjape Forest Trails Bhugaon</strong> brings together
     years of experience in creating thoughtfully planned communities
-    within a distinctive <strong>ForestTrails Township</strong>.
+    within a distinctive <strong>Forest Trails Township</strong>.
   </p>
 
 </div>
@@ -258,35 +260,81 @@ const credentials = [
     margin-bottom: 13px;
   }
 
+  /* FLOATING EDITORIAL PAPER IMAGE + DIAGONAL REVEAL */
   .overview-image {
     position: relative;
     height: 405px;
-    overflow: hidden;
-    background: #e9eee7;
+    overflow: visible;
+    isolation: isolate;
+    background: transparent;
+    perspective: 1000px;
   }
 
-  .overview-image img {
+  /* A plain, offset ivory paper sheet behind the original image.
+     This is CSS only — it does not load or display another photograph. */
+  .overview-image::before {
+    content: "";
+    position: absolute;
+    inset: 7px -7px -8px 9px;
+    z-index: -1;
+    background: #f1eee3;
+    border: 1px solid rgba(159, 137, 91, 0.35);
+    box-shadow: 0 18px 38px rgba(28, 48, 35, 0.17);
+    transform: rotate(1.4deg);
+    pointer-events: none;
+  }
+
+  .image-paper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 11px;
+    background: #faf8f0;
+    border: 1px solid #e5dcc5;
+    box-shadow: 0 16px 36px rgba(26, 45, 32, 0.18);
+    transform: rotate(-1deg) translateY(0);
+    animation: paper-float 6s ease-in-out 1.3s infinite;
+  }
+
+  .image-paper img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.7s ease;
+    border: 1px solid rgba(185, 165, 122, 0.45);
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    animation: paper-image-reveal 1.35s cubic-bezier(.2,.75,.25,1) .15s forwards;
+    will-change: clip-path;
   }
 
-  .overview-image:hover img {
-    transform: scale(1.025);
+  .overview-image:hover .image-paper {
+    box-shadow: 0 22px 44px rgba(26, 45, 32, 0.22);
   }
 
   .image-caption {
     position: absolute;
-    left: 22px;
-    bottom: 19px;
+    left: 24px;
+    bottom: 23px;
+    z-index: 2;
+    padding: 8px 11px;
     color: #fff;
+    background: rgba(17, 48, 33, 0.72);
     font-family: Arial, sans-serif;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 600;
-    letter-spacing: 1.7px;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    letter-spacing: 1.5px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  @keyframes paper-image-reveal {
+    0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+    68% { clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%); }
+    100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  }
+
+  @keyframes paper-float {
+    0%, 100% { transform: rotate(-1deg) translateY(0); }
+    50% { transform: rotate(-0.2deg) translateY(-7px); }
   }
 
   /* COMBINED PROJECT PANEL */
@@ -518,7 +566,13 @@ const credentials = [
 
   @media (prefers-reduced-motion: reduce) {
     .overview-image img {
+      animation: none;
+      clip-path: none;
       transition: none;
+    }
+
+    .image-paper {
+      animation: none;
     }
   }
 
@@ -569,11 +623,16 @@ const credentials = [
 
     .overview-image {
       height: clamp(220px, 65vw, 290px);
+      margin: 0 4px 7px 0;
+    }
+
+    .image-paper {
+      padding: 8px;
     }
 
     .image-caption {
-      left: 14px;
-      bottom: 13px;
+      left: 18px;
+      bottom: 18px;
       max-width: calc(100% - 28px);
       font-size: 8px;
       line-height: 1.5;

@@ -1,0 +1,429 @@
+---
+const masterPlanImage = "/images/master-plan/forest-trails-master-plan.webp";
+---
+
+<section class="master-plan-section" id="township-master-plan">
+  <div class="master-plan-container">
+    <div class="master-plan-heading">
+      <h2>Forest Trails <em>Master Plan</em></h2>
+      <p>
+        Explore the thoughtfully planned township, its residential communities,
+        green spaces, amenities and connecting trails.
+      </p>
+    </div>
+
+    <div class="master-plan-card">
+      <button
+        class="master-plan-image-button"
+        type="button"
+        data-master-plan-open
+        aria-label="Open the Forest Trails township master plan"
+      >
+        <img
+          class="master-plan-image"
+          src={masterPlanImage}
+          alt="Paranjape Forest Trails Bhugaon township master plan with numbered locations and legend"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="zoom-hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"></path>
+          </svg>
+          Tap to view larger
+        </span>
+      </button>
+
+      <div class="master-plan-caption">
+        <span class="caption-mark" aria-hidden="true"></span>
+        <p>Township layout and location references</p>
+        <button type="button" class="view-plan-button" data-master-plan-open>
+          View master plan <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="master-plan-lightbox" data-master-plan-lightbox aria-hidden="true">
+    <button class="lightbox-backdrop" type="button" data-master-plan-close aria-label="Close master plan"></button>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Enlarged township master plan">
+      <button class="lightbox-close" type="button" data-master-plan-close aria-label="Close enlarged master plan">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+      <div class="lightbox-image-wrap">
+        <img
+          src={masterPlanImage}
+          alt="Enlarged Paranjape Forest Trails Bhugaon township master plan and legend"
+        />
+      </div>
+      <p class="lightbox-note">Pinch to zoom on mobile, or use your browser's zoom controls.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const lightbox = document.querySelector("[data-master-plan-lightbox]");
+  const openTriggers = document.querySelectorAll("[data-master-plan-open]");
+  const closeTriggers = lightbox?.querySelectorAll("[data-master-plan-close]");
+
+  const openMasterPlan = () => {
+    if (!lightbox) return;
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("master-plan-modal-open");
+  };
+
+  const closeMasterPlan = () => {
+    if (!lightbox) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("master-plan-modal-open");
+  };
+
+  openTriggers.forEach((trigger) => trigger.addEventListener("click", openMasterPlan));
+  closeTriggers?.forEach((trigger) => trigger.addEventListener("click", closeMasterPlan));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && lightbox?.classList.contains("is-open")) {
+      closeMasterPlan();
+    }
+  });
+</script>
+
+<style>
+  :global(body.master-plan-modal-open) {
+    overflow: hidden;
+  }
+
+  .master-plan-section {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(58px, 7vw, 104px) 0;
+    background: #f5f4ed;
+  }
+
+  .master-plan-container {
+    width: min(92%, 1440px);
+    margin: 0 auto;
+  }
+
+  .master-plan-heading {
+    max-width: 720px;
+    margin: 0 auto 34px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #8c7950;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+  }
+
+  .master-plan-heading h2 {
+    margin: 0;
+    color: #203c2c;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4.3vw, 54px);
+    font-weight: 400;
+    line-height: 1.12;
+  }
+
+  .master-plan-heading h2 em {
+    color: #9a8556;
+    font-weight: 400;
+  }
+
+  .master-plan-heading p {
+    max-width: 610px;
+    margin: 15px auto 0;
+    color: #6d7068;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .master-plan-card {
+    overflow: hidden;
+    border: 1px solid rgba(177, 159, 115, .42);
+    border-radius: 18px;
+    background: #fffefa;
+    box-shadow: 0 16px 48px rgba(29, 54, 39, .08);
+  }
+
+  .master-plan-image-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: #fff;
+    cursor: zoom-in;
+  }
+
+  .master-plan-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: transform .45s ease;
+  }
+
+  .master-plan-image-button:hover .master-plan-image {
+    transform: scale(1.012);
+  }
+
+  .zoom-hint {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 999px;
+    background: rgba(24, 58, 42, .92);
+    color: #fff9e9;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    letter-spacing: .2px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.14);
+  }
+
+  .zoom-hint svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .master-plan-caption {
+    display: flex;
+    min-height: 62px;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 22px;
+    border-top: 1px solid #e9e5d9;
+  }
+
+  .caption-mark {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #b39a63;
+  }
+
+  .master-plan-caption p {
+    margin: 0;
+    color: #72746c;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+  }
+
+  .view-plan-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-left: auto;
+    padding: 9px 0 9px 12px;
+    border: 0;
+    background: transparent;
+    color: #244633;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .view-plan-button span {
+    color: #a58c56;
+    font-size: 17px;
+  }
+
+  .master-plan-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: grid;
+    place-items: center;
+    padding: 22px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .2s ease, visibility .2s ease;
+  }
+
+  .master-plan-lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(12, 19, 15, .88);
+    cursor: zoom-out;
+  }
+
+  .lightbox-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(100%, 1500px);
+    max-height: 94vh;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    z-index: 2;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    background: #f6f3e9;
+    color: #203c2c;
+    cursor: pointer;
+  }
+
+  .lightbox-close svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .lightbox-image-wrap {
+    overflow: auto;
+    max-height: 88vh;
+    border-radius: 8px;
+    background: #fff;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lightbox-image-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 88vh;
+    object-fit: contain;
+  }
+
+  .lightbox-note {
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  @media (max-width: 700px) {
+    .master-plan-section {
+      padding: 54px 0 60px;
+    }
+
+    .master-plan-container {
+      width: 92%;
+    }
+
+    .master-plan-heading {
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .eyebrow {
+      margin-bottom: 10px;
+      font-size: 9px;
+      letter-spacing: 1.8px;
+    }
+
+    .master-plan-heading h2 {
+      font-size: clamp(30px, 8vw, 39px);
+    }
+
+    .master-plan-heading p {
+      margin: 10px 0 0;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .master-plan-card {
+      border-radius: 12px;
+    }
+
+    .zoom-hint {
+      right: 10px;
+      bottom: 10px;
+      padding: 8px 11px;
+      font-size: 10px;
+    }
+
+    .master-plan-caption {
+      min-height: 54px;
+      gap: 8px;
+      padding: 8px 12px;
+    }
+
+    .master-plan-caption p {
+      font-size: 10px;
+    }
+
+    .view-plan-button {
+      gap: 5px;
+      font-size: 10px;
+    }
+
+    .master-plan-lightbox {
+      padding: 10px;
+    }
+
+    .lightbox-panel {
+      max-height: 96vh;
+    }
+
+    .lightbox-image-wrap {
+      max-height: 88vh;
+    }
+
+    .lightbox-image-wrap img {
+      width: 100%;
+      max-height: none;
+    }
+
+    .lightbox-close {
+      top: 8px;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .master-plan-image,
+    .master-plan-lightbox,
+    .lightbox-panel {
+      transition: none;
+    }
+  }
+</style>

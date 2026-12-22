@@ -1,0 +1,563 @@
+<div class="interest-modal" id="forest-interest-modal" aria-hidden="true">
+  <button class="modal-backdrop" type="button" data-modal-close aria-label="Close enquiry form"></button>
+
+  <section
+    class="interest-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="interest-title"
+    aria-describedby="interest-description"
+  >
+    <button class="modal-close" type="button" data-modal-close aria-label="Close popup">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+
+    <div class="interest-content">
+      <div class="form-heading">
+        <span class="form-eyebrow">PRIVATE VIEWING &amp; BROCHURE</span>
+        <h2 id="interest-title">Register Your Interest</h2>
+        <p id="interest-description">
+          Leave your details to receive floor plans, pricing sheets, and private site visit schedules.
+        </p>
+      </div>
+
+      <form class="interest-form" id="forest-interest-form">
+        <div class="field">
+          <label for="interest-name">FULL NAME</label>
+          <input
+            id="interest-name"
+            name="name"
+            type="text"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="interest-phone">MOBILE NUMBER</label>
+          <div class="phone-field">
+            <span aria-hidden="true">+91</span>
+            <input
+              id="interest-phone"
+              name="phone"
+              type="tel"
+              placeholder="10-digit mobile number"
+              inputmode="numeric"
+              pattern="[6-9][0-9]{9}"
+              maxlength="10"
+              autocomplete="tel-national"
+              required
+            />
+          </div>
+        </div>
+
+
+        <div class="field">
+          <label for="interest-project">PROJECT INTERESTED IN</label>
+          <select id="interest-project" name="project" required>
+            <option value="" selected disabled>Select a project</option>
+            <option value="Everglades">Everglades</option>
+            <option value="The Canopy">The Canopy</option>
+            <option value="The Highgardens">The Highgardens</option>
+            <option value="The Cove">The Cove</option>
+            <option value="KDPL – Misty Green">KDPL – Misty Green</option>
+            <option value="The Rivolo">The Rivolo</option>
+            <option value="Athashri B3">Athashri B3</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="interest-configuration">PREFERRED CONFIGURATION</label>
+          <select id="interest-configuration" name="configuration" required disabled>
+            <option value="" selected disabled>Select a project first</option>
+          </select>
+        </div>
+
+        <button class="interest-submit" type="submit">
+          <span class="submit-dot" aria-hidden="true"></span>
+          <span>Submit Enquiry</span>
+        </button>
+
+        <p class="privacy-copy">Your details will only be used to respond to your enquiry.</p>
+        <p class="form-status" id="interest-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<button class="interest-open" type="button" data-modal-open>
+  Enquire Now
+</button>
+
+<script is:inline>
+  (() => {
+    const initForestTrailsPopup = () => {
+      const modal = document.getElementById("forest-interest-modal");
+      if (!modal || modal.dataset.initialized === "true") return;
+
+      modal.dataset.initialized = "true";
+
+      const form = modal.querySelector("#forest-interest-form");
+      const projectSelect = modal.querySelector("#interest-project");
+      const configurationSelect = modal.querySelector("#interest-configuration");
+      const statusMessage = modal.querySelector("#interest-form-status");
+      const openButtons = document.querySelectorAll("[data-modal-open]");
+      const closeButtons = modal.querySelectorAll("[data-modal-close]");
+
+      const configurationsByProject = {
+        "Everglades": ["1 BHK", "2 BHK", "1+1 BHK"],
+        "The Canopy": ["2 BHK", "3 BHK"],
+        "The Highgardens": ["2 BHK", "2+2 BHK", "3 BHK"],
+        "The Cove": ["Twin Villa"],
+        "KDPL – Misty Green": ["Plot"],
+        "The Rivolo": ["Villa"],
+        "Athashri B3": ["2 BHK", "2.5 BHK"]
+      };
+
+      // Versioned key clears the old popup-dismissal state from earlier code.
+      // It displays once per tab session; closing it suppresses further auto-opens
+      // until the visitor opens a new tab/session.
+      const popupSessionKey = "forestTrailsPopupSeen_v2";
+      let previouslyFocusedElement = null;
+
+      const markPopupSeen = () => {
+        try {
+          sessionStorage.setItem(popupSessionKey, "true");
+        } catch {
+          // Continue normally if browser storage is unavailable.
+        }
+      };
+
+      const openModal = () => {
+        previouslyFocusedElement = document.activeElement;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-is-open");
+
+        window.setTimeout(() => {
+          modal.querySelector("#interest-name")?.focus();
+        }, 100);
+      };
+
+      const closeModal = () => {
+        if (!modal.classList.contains("is-open")) return;
+
+        const activeElement = document.activeElement;
+        if (activeElement instanceof HTMLElement) activeElement.blur();
+
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-is-open");
+        markPopupSeen();
+
+        if (previouslyFocusedElement instanceof HTMLElement) {
+          previouslyFocusedElement.focus({ preventScroll: true });
+        }
+      };
+
+      openButtons.forEach((button) => {
+        button.addEventListener("click", openModal);
+      });
+
+      closeButtons.forEach((button) => {
+        button.addEventListener("click", closeModal);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      projectSelect.addEventListener("change", () => {
+        const options = configurationsByProject[projectSelect.value] || [];
+
+        configurationSelect.replaceChildren();
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        placeholder.textContent = options.length
+          ? "Select configuration"
+          : "No configurations available";
+        configurationSelect.appendChild(placeholder);
+
+        options.forEach((configuration) => {
+          const option = document.createElement("option");
+          option.value = configuration;
+          option.textContent = configuration;
+          configurationSelect.appendChild(option);
+        });
+
+        configurationSelect.disabled = options.length === 0;
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        // Connect this form to the actual CRM / Apps Script endpoint before
+        // publishing. This message does not pretend a lead has been submitted.
+        statusMessage.textContent =
+          "Your details are ready. The lead submission connection still needs to be configured.";
+      });
+
+      let alreadySeen = false;
+      try {
+        alreadySeen = sessionStorage.getItem(popupSessionKey) === "true";
+      } catch {
+        alreadySeen = false;
+      }
+
+      if (!alreadySeen) {
+        window.setTimeout(() => {
+          if (!modal.classList.contains("is-open")) openModal();
+        }, 5000);
+      }
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initForestTrailsPopup, { once: true });
+    } else {
+      initForestTrailsPopup();
+    }
+  })();
+</script>
+
+<style>
+  :global(body.modal-is-open) {
+    overflow: hidden;
+  }
+
+  .interest-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .22s ease, visibility .22s ease;
+  }
+
+  .interest-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(20, 22, 20, .62);
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+  }
+
+  .interest-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 560px);
+    max-height: min(92vh, 760px);
+    overflow-y: auto;
+    padding: 58px 38px 34px;
+    border: 1px solid rgba(221, 218, 208, .9);
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .22);
+    transform: translateY(10px);
+    transition: transform .22s ease;
+  }
+
+  .interest-modal.is-open .interest-dialog {
+    transform: translateY(0);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+  }
+
+  .modal-close svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .form-heading {
+    padding-bottom: 19px;
+    border-bottom: 1px solid #e8e6e0;
+  }
+
+  .form-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+    color: #89877e;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    line-height: 1.4;
+  }
+
+  .form-heading h2 {
+    margin: 0 0 10px;
+    color: #20211f;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(27px, 4vw, 34px);
+    font-weight: 400;
+    letter-spacing: -.8px;
+    line-height: 1.2;
+  }
+
+  .form-heading p {
+    max-width: 465px;
+    margin: 0;
+    color: #65655f;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .interest-form {
+    display: grid;
+    gap: 19px;
+    padding-top: 25px;
+  }
+
+  .field {
+    display: grid;
+    min-width: 0;
+    gap: 9px;
+  }
+
+  .field label {
+    color: #85847d;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.6px;
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+    height: 54px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    border: 1px solid #e2e0da;
+    border-radius: 0;
+    outline: none;
+    background: #f7f6f2;
+    color: #252622;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    transition: border-color .2s ease, background .2s ease;
+  }
+
+  .field input::placeholder {
+    color: #85847e;
+    opacity: 1;
+  }
+
+  .field input:focus,
+  .field select:focus {
+    border-color: #8b927f;
+    background: #fff;
+  }
+
+  .phone-field {
+    display: flex;
+    height: 54px;
+    border: 1px solid #e2e0da;
+    background: #f7f6f2;
+    transition: border-color .2s ease, background .2s ease;
+  }
+
+  .phone-field:focus-within {
+    border-color: #8b927f;
+    background: #fff;
+  }
+
+  .phone-field > span {
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    border-right: 1px solid #e5e2da;
+    color: #5e5e58;
+    font-size: 14px;
+  }
+
+  .phone-field input {
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+
+  .phone-field input:focus {
+    border: 0;
+    background: transparent;
+  }
+
+  .field select:disabled {
+    color: #99978e;
+    cursor: not-allowed;
+  }
+
+  .interest-submit {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 3px;
+    border: 0;
+    border-radius: 999px;
+    background: #191918;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .3px;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+
+  .interest-submit:hover {
+    background: #30332e;
+    transform: translateY(-1px);
+  }
+
+  .submit-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #b79b62;
+  }
+
+  .privacy-copy {
+    margin: -8px 0 0;
+    color: #99978e;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .form-status {
+    margin: -10px 0 0;
+    color: #8a5a28;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .interest-open {
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 4px;
+    background: #193b2a;
+    color: #f5e8c8;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (max-width: 600px) {
+    .interest-modal {
+      padding: 14px;
+    }
+
+    .interest-dialog {
+      width: 100%;
+      max-height: 92vh;
+      padding: 52px 23px 25px;
+    }
+
+    .modal-close {
+      top: 14px;
+      right: 15px;
+    }
+
+    .form-eyebrow {
+      margin-bottom: 12px;
+      font-size: 9px;
+      letter-spacing: 1.6px;
+    }
+
+    .form-heading h2 {
+      font-size: 27px;
+    }
+
+    .form-heading p {
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .interest-form {
+      gap: 16px;
+      padding-top: 21px;
+    }
+
+    .field {
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 10px;
+      letter-spacing: 1.4px;
+    }
+
+    .field input,
+    .field select,
+    .phone-field {
+      height: 51px;
+    }
+
+    .field input,
+    .field select {
+      padding-right: 12px;
+      padding-left: 13px;
+      font-size: 13px;
+    }
+
+    .phone-field > span {
+      padding: 0 12px;
+    }
+
+    .interest-submit {
+      min-height: 54px;
+      font-size: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .interest-modal,
+    .interest-dialog,
+    .interest-submit {
+      transition: none;
+    }
+  }
+</style>
