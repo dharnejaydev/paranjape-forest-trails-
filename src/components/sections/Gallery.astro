@@ -51,23 +51,37 @@ const slides = [
     </div>
 
     <div class="gallery-slider" data-gallery-slider>
-      {slides.map((slide, index) => (
-        <article class:list={["gallery-slide", { active: index === 0 }]}>
-          <img
-            src={slide.image}
-            alt={slide.alt}
-            loading={index === 0 ? "eager" : "lazy"}
-          />
+      {slides.map((slide, index) => {
+        const mobileImage = slide.image.replace(
+          "/images/gallery/",
+          "/images/gallery/mobile/"
+        );
 
-          <div class="gallery-shade"></div>
+        return (
+          <article class:list={["gallery-slide", { active: index === 0 }]}>
+            <picture>
+              <source
+                media="(max-width: 600px)"
+                srcset={mobileImage}
+              />
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            </picture>
 
-          <div class="gallery-copy">
-            <span class="gallery-eyebrow">{slide.eyebrow}</span>
-            <h2>{slide.title}</h2>
-            <p>{slide.description}</p>
-          </div>
-        </article>
-      ))}
+            <div class="gallery-shade"></div>
+
+            <div class="gallery-copy">
+              <span class="gallery-eyebrow">{slide.eyebrow}</span>
+              <h2>{slide.title}</h2>
+              <p>{slide.description}</p>
+            </div>
+          </article>
+        );
+      })}
 
       <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous image">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -91,7 +105,7 @@ const slides = [
     <!-- SEO CONTENT -->
     <div class="gallery-seo-copy">
       <p>
-       Discover Paranjape Forest Trails Bhugaon, a thoughtfully planned Forest Trails Township where nature meets modern living.
+        Discover Paranjape Forest Trails Bhugaon, a thoughtfully planned Forest Trails Township where nature meets modern living.
       </p>
     </div>
 
@@ -191,7 +205,17 @@ const slides = [
     z-index: 1;
   }
 
-  .gallery-slide img {
+  /* RESPONSIVE IMAGES */
+
+  .gallery-slide picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gallery-slide picture img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -200,7 +224,7 @@ const slides = [
     transition: transform 6s ease;
   }
 
-  .gallery-slide.active img {
+  .gallery-slide.active picture img {
     transform: scale(1);
   }
 
@@ -424,7 +448,7 @@ const slides = [
       min-height: 0;
     }
 
-    .gallery-slide img {
+    .gallery-slide picture img {
       object-position: center;
     }
 
@@ -501,7 +525,7 @@ const slides = [
 
   @media (prefers-reduced-motion: reduce) {
     .gallery-slide,
-    .gallery-slide img,
+    .gallery-slide picture img,
     .gallery-arrow,
     .gallery-button {
       transition: none;

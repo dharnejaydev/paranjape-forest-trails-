@@ -1,34 +1,30 @@
-
 ---
+const projectReraCards = [
+  { name: "Everglades – Phase 2", registration: "PM1260002502776", image: "/images/footer/rera-projects/project-1.webp" },
+  { name: "R48 The Canopy", registration: "P52100079518", image: "/images/footer/rera-projects/project-2.webp" },
+  { name: "R47 Highgardens", registration: "P52100053310", image: "/images/footer/rera-projects/project-3.webp" },
+  { name: "The Cove", registration: "P52100048536", image: "/images/footer/rera-projects/project-4.webp" },
+  { name: "The Rivolo Residences", registration: "P52100031560", image: "/images/footer/rera-projects/project-5.webp" },
+  { name: "Athashri B3", registration: "P52100077686", image: "/images/footer/rera-projects/project-6.webp" },
+  { name: "R5 Misty Greens", registration: "P52100066537", image: "/images/footer/rera-projects/project-7.webp" },
+];
 ---
-
 <footer class="site-footer">
-
   <!-- MAIN FOOTER -->
   <section class="footer-main">
     <div class="footer-container footer-grid">
-
-      <!-- PROJECT DETAILS -->
       <div class="footer-brand">
-        <a href="#home" class="footer-logo">
-          FOREST TRAILS
-        </a>
-
-        <span class="footer-location">
-          BHUGAON · PUNE
-        </span>
-
+        <a href="#home" class="footer-logo">FOREST TRAILS</a>
+        <span class="footer-location">BHUGAON · PUNE</span>
         <p>
           Discover Paranjape Forest Trails Bhugaon, a thoughtfully planned
           Forest Trails Township in Bhugaon, Pune, Maharashtra, India.
         </p>
       </div>
 
-      <!-- QUICK LINKS -->
       <div class="footer-navigation">
         <span class="eyebrow">EXPLORE</span>
         <h3>Quick Links</h3>
-
         <div class="quick-links">
           <a href="#about">Overview</a>
           <a href="#amenities">Amenities</a>
@@ -39,46 +35,46 @@
         </div>
       </div>
 
-      <!-- CONTACT -->
       <div class="footer-contact">
         <span class="eyebrow">GET IN TOUCH</span>
         <h3>Let's connect.</h3>
-
         <p>
           Interested in Paranjape Forest Trails Bhugaon?
           Connect with our team to know more about the project.
         </p>
-
         <a href="#enquiry" class="contact-button">
-          ENQUIRE NOW
-          <span>→</span>
+          ENQUIRE NOW <span>→</span>
         </a>
       </div>
-
     </div>
   </section>
 
   <!-- RERA AND DISCLAIMER -->
   <section class="footer-information">
     <div class="footer-container information-grid">
-
-      <!-- PROJECT RERA -->
       <div class="information-column project-rera">
         <span class="eyebrow">PROJECT RERA REGISTRATIONS</span>
 
-        <div class="rera-image">
-          <img
-            src="/images/footer/forest-trails-rera-registrations.webp"
-            alt="Forest Trails project-wise MahaRERA registration QR codes"
-            loading="lazy"
-          />
+        <div class="rera-project-grid">
+          {projectReraCards.map((project) => (
+            <div class="rera-project-card">
+              <div class="rera-project-qr">
+                <img
+                  src={project.image}
+                  alt={`${project.name} MahaRERA QR code`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <strong>{project.name}</strong>
+              <span>{project.registration}</span>
+            </div>
+          ))}
         </div>
       </div>
 
-      <!-- STRATEGIC PARTNER -->
       <div class="information-column partner-rera">
         <span class="eyebrow">STRATEGIC PARTNER</span>
-
         <div class="partner-details">
           <div class="partner-qr">
             <img
@@ -87,7 +83,6 @@
               loading="lazy"
             />
           </div>
-
           <div class="partner-text">
             <span>AGENT REGISTRATION NUMBER</span>
             <strong>A031262400296</strong>
@@ -95,10 +90,8 @@
         </div>
       </div>
 
-      <!-- DISCLAIMER -->
       <div class="information-column disclaimer">
         <span class="eyebrow">DISCLAIMER</span>
-
         <p>
           All images and perspective views are artistic impressions
           and may differ from the actual development, elevation,
@@ -112,37 +105,30 @@
           of the Developer.
         </p>
       </div>
-
     </div>
   </section>
 
   <!-- BOTTOM BAR -->
   <section class="footer-bottom">
     <div class="footer-container bottom-content">
-
       <p>
         © {new Date().getFullYear()} Forest Trails Township.
         All rights reserved.
       </p>
-
       <div class="bottom-links">
         <a href="#enquiry">Contact Us</a>
         <a href="#home">Back to Top ↑</a>
       </div>
-
     </div>
   </section>
-
 </footer>
 
-<style>
-  /* =====================================
-     BASE FOOTER
-  ===================================== */
 
+
+<style>
   .site-footer {
     width: 100%;
-    background: #ffffff;
+    background: #fff;
     color: #252820;
     font-family: Arial, sans-serif;
   }
@@ -153,13 +139,9 @@
     margin: 0 auto;
   }
 
-  /* =====================================
-     MAIN FOOTER
-  ===================================== */
-
   .footer-main {
     padding: 75px 0 65px;
-    background: #ffffff;
+    background: #fff;
   }
 
   .footer-grid {
@@ -173,7 +155,7 @@
     color: #283b2b;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 30px;
-    letter-spacing: 0.5px;
+    letter-spacing: .5px;
     text-decoration: none;
   }
 
@@ -210,10 +192,6 @@
     font-weight: 400;
   }
 
-  /* =====================================
-     QUICK LINKS
-  ===================================== */
-
   .quick-links {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -226,16 +204,13 @@
     color: #777970;
     font-size: 12px;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color .2s ease;
   }
 
-  .quick-links a:hover {
+  .quick-links a:hover,
+  .bottom-links a:hover {
     color: #344632;
   }
-
-  /* =====================================
-     CONTACT
-  ===================================== */
 
   .footer-contact p {
     max-width: 300px;
@@ -252,12 +227,12 @@
     gap: 28px;
     padding: 16px 22px;
     background: #344632;
-    color: #ffffff;
+    color: #fff;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
     text-decoration: none;
-    transition: background 0.2s ease;
+    transition: background .2s ease;
   }
 
   .contact-button:hover {
@@ -268,10 +243,6 @@
     font-size: 16px;
   }
 
-  /* =====================================
-     INFORMATION BAND
-  ===================================== */
-
   .footer-information {
     padding: 38px 0;
     background: #f8f7f3;
@@ -281,8 +252,8 @@
 
   .information-grid {
     display: grid;
-    grid-template-columns: 1.35fr 0.85fr 1.4fr;
-    gap: 5%;
+    grid-template-columns: minmax(0, 1.8fr) minmax(150px, .7fr) minmax(0, 1.2fr);
+    gap: 4%;
     align-items: start;
   }
 
@@ -290,39 +261,74 @@
     min-width: 0;
   }
 
-  /* PROJECT RERA */
-
-  .rera-image {
+  /* Seven individual project registrations */
+  .rera-project-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
     width: 100%;
-    margin-top: 20px;
-    padding: 10px;
-    background: #ffffff;
+    margin-top: 18px;
+    padding: 16px 12px 14px;
+    background: #fff;
+    border: 1px solid #eeece5;
+    border-radius: 9px;
+  }
+
+  .rera-project-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+
+  .rera-project-qr {
+    width: clamp(58px, 5.6vw, 82px);
+    aspect-ratio: 1;
+    padding: 3px;
+    background: #fff;
+    border: 1px solid #ececec;
     border-radius: 7px;
   }
 
-  .rera-image img {
+  .rera-project-qr img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     object-fit: contain;
   }
 
-  /* STRATEGIC PARTNER */
+  .rera-project-card strong {
+    color: #252820;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
 
+  .rera-project-card > span {
+    color: #777970;
+    font-size: 8px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  /* Strategic partner - simple, no highlighted card */
   .partner-details {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-top: 20px;
+    gap: 12px;
+    margin-top: 18px;
   }
 
   .partner-qr {
-    width: 82px;
-    height: 82px;
+    width: 58px;
+    height: 58px;
     flex-shrink: 0;
-    padding: 5px;
-    background: #ffffff;
-    border-radius: 5px;
+    padding: 3px;
+    background: #fff;
+    border-radius: 4px;
   }
 
   .partner-qr img {
@@ -334,37 +340,31 @@
   .partner-text {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
 
   .partner-text span {
     color: #85867e;
-    font-size: 9px;
-    letter-spacing: 1px;
+    font-size: 8px;
+    letter-spacing: .7px;
     line-height: 1.5;
   }
 
   .partner-text strong {
     color: #30352e;
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 11px;
+    line-height: 1.4;
   }
 
-  /* DISCLAIMER */
-
   .disclaimer p {
-    margin-top: 18px;
+    margin-top: 16px;
     color: #85867e;
     font-size: 10px;
     line-height: 1.9;
   }
 
-  /* =====================================
-     COPYRIGHT
-  ===================================== */
-
   .footer-bottom {
-    background: #ffffff;
+    background: #fff;
   }
 
   .bottom-content {
@@ -387,14 +387,6 @@
     gap: 28px;
   }
 
-  .bottom-links a:hover {
-    color: #344632;
-  }
-
-  /* =====================================
-     TABLET
-  ===================================== */
-
   @media (max-width: 1000px) {
     .footer-grid {
       grid-template-columns: 1fr 1fr;
@@ -407,7 +399,15 @@
 
     .information-grid {
       grid-template-columns: 1fr 1fr;
-      gap: 35px;
+      gap: 30px;
+    }
+
+    .project-rera {
+      grid-column: 1 / -1;
+    }
+
+    .rera-project-qr {
+      width: 76px;
     }
 
     .disclaimer {
@@ -415,17 +415,10 @@
     }
   }
 
-  /* =====================================
-     MOBILE — ALL CENTRE ALIGNED
-  ===================================== */
-
   @media (max-width: 600px) {
-
     .footer-container {
       width: 90%;
     }
-
-    /* MAIN FOOTER */
 
     .footer-main {
       padding: 42px 0 38px;
@@ -441,7 +434,6 @@
       grid-column: auto;
       padding-bottom: 25px;
       border-bottom: 1px solid #e9e8e0;
-      text-align: center;
     }
 
     .footer-logo {
@@ -460,7 +452,6 @@
       margin: 13px auto 0;
       font-size: 12px;
       line-height: 1.8;
-      text-align: center;
     }
 
     .eyebrow {
@@ -476,8 +467,6 @@
       text-align: center;
     }
 
-    /* QUICK LINKS */
-
     .quick-links {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 18px;
@@ -489,8 +478,6 @@
       font-size: 11px;
       text-align: center;
     }
-
-    /* CONTACT PANEL */
 
     .footer-contact {
       padding: 22px 18px;
@@ -509,7 +496,6 @@
       margin: 0 auto 17px;
       font-size: 11px;
       line-height: 1.75;
-      text-align: center;
     }
 
     .contact-button {
@@ -521,8 +507,6 @@
       border-radius: 3px;
       font-size: 9px;
     }
-
-    /* INFORMATION BAND */
 
     .footer-information {
       padding: 30px 0;
@@ -540,77 +524,91 @@
       text-align: center;
     }
 
-    /* PROJECT RERA */
-
-    .rera-image {
-      width: 100%;
-      margin: 13px auto 0;
-      padding: 9px;
-      border: 1px solid #ebe8de;
-      border-radius: 8px;
+    .project-rera {
+      grid-column: auto;
     }
 
-    .rera-image img {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: 0 auto;
+    /* 12-column grid positions the final 3 cards in the centre */
+    .rera-project-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 5px;
+      row-gap: 18px;
+      margin-top: 14px;
+      padding: 14px 8px;
     }
 
-    /* PARTNER QR */
+    .rera-project-card {
+      grid-column: span 3;
+      gap: 5px;
+    }
+
+    .rera-project-card:nth-child(5) {
+      grid-column: 2 / span 3;
+    }
+
+    .rera-project-card:nth-child(6) {
+      grid-column: 5 / span 3;
+    }
+
+    .rera-project-card:nth-child(7) {
+      grid-column: 8 / span 3;
+    }
+
+    .rera-project-qr {
+      width: min(100%, 66px);
+      padding: 2px;
+    }
+
+    .rera-project-card strong {
+      font-size: 8px;
+      line-height: 1.3;
+    }
+
+    .rera-project-card > span {
+      font-size: 7px;
+      line-height: 1.25;
+    }
 
     .partner-details {
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 9px;
       margin-top: 14px;
-      padding: 17px;
-      background: #ffffff;
-      border: 1px solid #ebe8de;
-      border-radius: 8px;
       text-align: center;
     }
 
     .partner-qr {
-      width: 82px;
-      height: 82px;
-      padding: 4px;
+      width: 58px;
+      height: 58px;
     }
 
     .partner-text {
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       text-align: center;
     }
 
     .partner-text span {
       font-size: 8px;
-      letter-spacing: .8px;
     }
 
     .partner-text strong {
       font-size: 11px;
     }
 
-    /* DISCLAIMER */
-
     .disclaimer {
       padding: 18px 16px;
-      background: #ffffff;
+      background: #fff;
       border: 1px solid #ebe8de;
       border-radius: 8px;
-      text-align: center;
     }
 
     .disclaimer p {
       margin-top: 11px;
       font-size: 10px;
       line-height: 1.8;
-      text-align: center;
     }
-
-    /* COPYRIGHT */
 
     .bottom-content {
       min-height: 0;
@@ -624,7 +622,6 @@
     .bottom-content p {
       font-size: 9px;
       line-height: 1.6;
-      text-align: center;
     }
 
     .bottom-links {
@@ -637,16 +634,10 @@
 
     .bottom-links a {
       font-size: 10px;
-      text-align: center;
     }
   }
 
-  /* =====================================
-     SMALL PHONES
-  ===================================== */
-
   @media (max-width: 380px) {
-
     .footer-container {
       width: 91%;
     }
@@ -680,9 +671,17 @@
       padding: 18px 14px;
     }
 
-    .partner-qr {
-      width: 76px;
-      height: 76px;
+    .rera-project-grid {
+      column-gap: 3px;
+      padding: 12px 5px;
+    }
+
+    .rera-project-card strong {
+      font-size: 7px;
+    }
+
+    .rera-project-card > span {
+      font-size: 6.5px;
     }
   }
 </style>

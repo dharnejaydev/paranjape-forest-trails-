@@ -69,7 +69,12 @@ const routes = [
           <span>BHUGAON · PUNE</span>
         </div>
 
-        <div class="location-map-frame">
+        <a
+          class="location-map-frame location-map-call"
+          href="tel:+917066787989"
+          aria-label="Call Paranjape Forest Trails on 7066787989"
+          title="Tap to call 7066787989"
+        >
 
           <img
             class="location-map-image"
@@ -156,7 +161,7 @@ const routes = [
             </g>
 
           </svg>
-        </div>
+        </a>
 
         <div class="map-caption">
           <span>01 — PROJECT LOCATION</span>
@@ -207,7 +212,7 @@ const routes = [
 
     <!-- BOTTOM SIGNATURE -->
     <div class="location-footer">
-      <span>Paranjape Forest Trails Bhugaon </span>
+      <span>Forest Trails Township </span>
       <p>Closer to everything. Connected to nature.</p>
     </div>
 
@@ -297,15 +302,30 @@ const routes = [
 
   .location-map-frame {
     position: relative;
+    display: block;
     width: 100%;
     overflow: hidden;
     background: #e8eadf;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .location-map-call:focus-visible {
+    outline: 3px solid #a58b50;
+    outline-offset: 4px;
+  }
+
+  .location-map-call:active .location-map-image {
+    transform: scale(0.995);
   }
 
   .location-map-image {
     display: block;
     width: 100%;
     height: auto;
+    transition: transform 0.2s ease;
   }
 
   .map-marker-overlay {

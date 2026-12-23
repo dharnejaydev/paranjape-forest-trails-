@@ -1,33 +1,3 @@
-
----
-const projects = [
-  {
-    name: "Everglades",
-    configurations: ["1 BHK", "2 BHK", "1+1 BHK"],
-  },
-  {
-    name: "The Canopy",
-    configurations: ["2 BHK", "3 BHK"],
-  },
-  {
-    name: "The Highgardens",
-    configurations: ["2 BHK", "2+2 BHK", "3 BHK"],
-  },
-  {
-    name: "The Cove",
-    configurations: ["Twin Villa"],
-  },
-  {
-    name: "KDPL – Misty Green",
-    configurations: ["Plot"],
-  },
-  {
-    name: "The Rivolo",
-    configurations: ["Villa"],
-  },
-];
----
-
 <section class="enquiry-section" id="enquiry">
   <div class="enquiry-layout">
 
@@ -59,11 +29,10 @@ const projects = [
       <div class="form-heading">
         <span class="eyebrow">LET'S CONNECT</span>
         <h3>Discover Your Perfect Home.</h3>
-        <p>Tell us what you're looking for. We'll help you with the details.</p>
+        <p>Share your details and our team will get in touch.</p>
       </div>
 
       <form class="enquiry-form" id="forest-enquiry-form">
-
         <div class="form-field full-width">
           <label for="enquiry-name">FULL NAME</label>
           <input
@@ -76,56 +45,23 @@ const projects = [
           />
         </div>
 
-        <div class="form-grid">
-          <div class="form-field">
-            <label for="enquiry-phone">MOBILE NUMBER</label>
-
-            <div class="phone-input">
-              <span>+91</span>
-              <input
-                type="tel"
-                id="enquiry-phone"
-                name="phone"
-                placeholder="10-digit mobile number"
-                inputmode="numeric"
-                pattern="[6-9][0-9]{9}"
-                maxlength="10"
-                autocomplete="tel-national"
-                required
-              />
-            </div>
-
-            <small>Enter your 10-digit mobile number</small>
-          </div>
-
-          <div class="form-field">
-            <label for="enquiry-project">PROJECT INTERESTED IN</label>
-
-            <select id="enquiry-project" name="project" required>
-              <option value="" selected disabled>Select a project</option>
-
-              {projects.map((project) => (
-                <option value={project.name}>{project.name}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
         <div class="form-field full-width">
-          <label for="enquiry-configuration">
-            PREFERRED CONFIGURATION
-          </label>
-
-          <select
-            id="enquiry-configuration"
-            name="configuration"
-            required
-            disabled
-          >
-            <option value="" selected disabled>
-              Select a project first
-            </option>
-          </select>
+          <label for="enquiry-phone">MOBILE NUMBER</label>
+          <div class="phone-input">
+            <span>+91</span>
+            <input
+              type="tel"
+              id="enquiry-phone"
+              name="phone"
+              placeholder="10-digit mobile number"
+              inputmode="numeric"
+              pattern="[6-9][0-9]{9}"
+              maxlength="10"
+              autocomplete="tel-national"
+              required
+            />
+          </div>
+          <small>Enter your 10-digit mobile number</small>
         </div>
 
         <button type="submit" class="enquiry-submit">
@@ -136,51 +72,12 @@ const projects = [
           Your information is safe with us and will only be used to respond
           to your enquiry.
         </p>
-
       </form>
     </div>
 
   </div>
 </section>
 
-<script>
-  const projects = [
-    { name: "Everglades", configurations: ["1 BHK", "2 BHK", "1+1 BHK"] },
-    { name: "The Canopy", configurations: ["2 BHK", "3 BHK"] },
-    { name: "The Highgardens", configurations: ["2 BHK", "2+2 BHK", "3 BHK"] },
-    { name: "The Cove", configurations: ["Twin Villa"] },
-    { name: "KDPL – Misty Green", configurations: ["Plot"] },
-    { name: "The Rivolo", configurations: ["Villa"] },
-  ];
-
-  const projectSelect = document.querySelector("#enquiry-project");
-  const configurationSelect = document.querySelector("#enquiry-configuration");
-
-  if (projectSelect && configurationSelect) {
-    projectSelect.addEventListener("change", () => {
-      const selectedProject = projects.find(
-        (project) => project.name === projectSelect.value
-      );
-
-      configurationSelect.innerHTML =
-        '<option value="" selected disabled>Select configuration</option>';
-
-      if (!selectedProject) {
-        configurationSelect.disabled = true;
-        return;
-      }
-
-      selectedProject.configurations.forEach((configuration) => {
-        const option = document.createElement("option");
-        option.value = configuration;
-        option.textContent = configuration;
-        configurationSelect.appendChild(option);
-      });
-
-      configurationSelect.disabled = false;
-    });
-  }
-</script>
 
 <style>
   .enquiry-section {

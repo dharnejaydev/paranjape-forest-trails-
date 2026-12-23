@@ -68,6 +68,24 @@ const projects = [
     ],
   },
 ];
+
+// Mobile-only order. The original desktop project tabs and Athashri strip remain intact.
+const mobileProjects = [
+  projects.find((project) => project.name === "Misty Green"),
+  {
+    name: "Athashri B3",
+    category: "2 & 2.5 BHK RESIDENCES",
+    status: "ONGOING",
+    units: [
+      { type: "2 & 2.5 BHK", area: "On request", price: "₹87 L*" },
+    ],
+  },
+  projects.find((project) => project.name === "Everglades H1H2"),
+  projects.find((project) => project.name === "The Canopy"),
+  projects.find((project) => project.name === "The Highgardens"),
+  projects.find((project) => project.name === "The Cove"),
+  projects.find((project) => project.name === "The Rivolo"),
+];
 ---
 
 <section class="price-section" id="pricing">
@@ -216,7 +234,60 @@ const projects = [
 
     </div>
 
-    <!-- ATHASHRI OFFERING -->
+    <!-- MOBILE-ONLY VERTICAL PROJECT ACCORDION -->
+    <div class="mobile-project-list" aria-label="Explore all Forest Trails projects">
+      {mobileProjects.map((project, index) => (
+        <article class:list={["mobile-project-item", { "is-green": index % 2 === 0 }]}>
+          <button
+            class="mobile-project-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls={`mobile-project-details-${index}`}
+            data-mobile-project-trigger
+          >
+            <span class="mobile-project-copy">
+              <span class="mobile-project-name">{project.name}</span>
+              <span class="mobile-project-category">{project.category}</span>
+              <span class="mobile-project-status">{project.status}</span>
+            </span>
+            <span class="mobile-project-price-arrow">
+              <span class="mobile-project-price">From {project.units[0].price}</span>
+              <span class="mobile-project-arrow" aria-hidden="true">→</span>
+            </span>
+          </button>
+
+          <div
+            class="mobile-project-details"
+            id={`mobile-project-details-${index}`}
+            data-mobile-project-details
+            hidden
+          >
+            <div class="mobile-project-details-heading">
+              <span>PROJECT DETAILS</span>
+              <span>BHUGAON, PUNE</span>
+            </div>
+            <div class="mobile-project-table">
+              <div class="mobile-project-table-head">
+                <span>CONFIGURATION</span>
+                <span>CARPET AREA</span>
+                <span>PRICE*</span>
+              </div>
+              {project.units.map((unit) => (
+                <div class="mobile-project-table-row">
+                  <strong>{unit.type}</strong>
+                  <span>{unit.area === "On request" ? "On request" : `${unit.area} sq. ft.`}</span>
+                  <strong>{unit.price}</strong>
+                </div>
+              ))}
+            </div>
+            <a href="#enquiry" class="mobile-project-enquire">ENQUIRE ABOUT THIS PROJECT <span aria-hidden="true">→</span></a>
+            <p class="mobile-project-note">Prices and availability are indicative. Please enquire for current details.</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- ATHASHRI OFFERING: PRESERVED FOR DESKTOP; ATHASHRI IS ALSO IN THE MOBILE LIST -->
 
     <div class="athashri-strip">
 
@@ -291,6 +362,30 @@ const projects = [
 
     dots.forEach((dot) => {
       dot.addEventListener("click", () => selectProject(dot.getAttribute("data-project-dot")));
+    });
+
+    // Mobile accordion: one project opens at a time.
+    const mobileTriggers = section.querySelectorAll("[data-mobile-project-trigger]");
+    mobileTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const currentItem = trigger.closest(".mobile-project-item");
+        const currentDetails = currentItem?.querySelector("[data-mobile-project-details]");
+        const shouldOpen = trigger.getAttribute("aria-expanded") !== "true";
+
+        section.querySelectorAll(".mobile-project-item").forEach((item) => {
+          const itemTrigger = item.querySelector("[data-mobile-project-trigger]");
+          const itemDetails = item.querySelector("[data-mobile-project-details]");
+          itemTrigger?.setAttribute("aria-expanded", "false");
+          if (itemDetails) itemDetails.hidden = true;
+          item.classList.remove("is-open");
+        });
+
+        if (shouldOpen && currentDetails) {
+          trigger.setAttribute("aria-expanded", "true");
+          currentDetails.hidden = false;
+          currentItem?.classList.add("is-open");
+        }
+      });
     });
   });
 </script>
@@ -717,9 +812,222 @@ const projects = [
     }
   }
 
-  /* MOBILE — HORIZONTAL PREMIUM PROJECT CARDS */
+  /* Dedicated mobile accordion is hidden on desktop. */
+  .mobile-project-list {
+    display: none;
+  }
+
+  /* MOBILE — VERTICAL EXPANDABLE PROJECT CARDS */
 
   @media (max-width: 600px) {
+    /* Mobile uses its own vertical accordion; desktop tabs remain unchanged. */
+    .project-swipe-hint,
+    .project-tabs,
+    .project-pagination,
+    .project-display {
+      display: none !important;
+    }
+
+    .mobile-project-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .mobile-project-item {
+      overflow: hidden;
+      border: 1px solid #e4e7df;
+      border-radius: 13px;
+      background: #fff;
+      box-shadow: 0 4px 13px rgba(28, 53, 38, .06);
+    }
+
+    .mobile-project-item.is-green {
+      border-color: #193d2c;
+      background: #193d2c;
+    }
+
+    .mobile-project-trigger {
+      display: flex;
+      width: 100%;
+      min-height: 86px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border: 0;
+      background: transparent;
+      color: #26382c;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-project-copy {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mobile-project-name {
+      color: #26382c;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.08;
+    }
+
+    .mobile-project-category {
+      color: #737d72;
+      font-family: Arial, sans-serif;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      line-height: 1.35;
+    }
+
+    .mobile-project-status {
+      color: #9a8258;
+      font-family: Arial, sans-serif;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .mobile-project-price-arrow {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-project-price {
+      color: #26382c;
+      font-family: Georgia, serif;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mobile-project-arrow {
+      color: #9a8258;
+      font-size: 19px;
+      line-height: 1;
+      transition: transform .2s ease;
+    }
+
+    .mobile-project-item.is-green .mobile-project-name,
+    .mobile-project-item.is-green .mobile-project-price {
+      color: #fff;
+    }
+
+    .mobile-project-item.is-green .mobile-project-category {
+      color: #d8e1d8;
+    }
+
+    .mobile-project-item.is-green .mobile-project-status {
+      color: #e0c994;
+    }
+
+    .mobile-project-item.is-green .mobile-project-arrow {
+      color: #e0c994;
+    }
+
+    .mobile-project-item.is-open .mobile-project-arrow {
+      transform: rotate(90deg);
+    }
+
+    .mobile-project-details {
+      padding: 0 15px 16px;
+      border-top: 1px solid #e6e9e2;
+      background: #fff;
+      color: #26382c;
+    }
+
+    .mobile-project-details[hidden] {
+      display: none;
+    }
+
+    .mobile-project-details-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 0 10px;
+      color: #7a826f;
+      font-family: Arial, sans-serif;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .8px;
+    }
+
+    .mobile-project-table-head,
+    .mobile-project-table-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mobile-project-table-head {
+      min-height: 30px;
+      border-bottom: 1px solid #dfe4dc;
+      color: #7b837a;
+      font-family: Arial, sans-serif;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .mobile-project-table-row {
+      min-height: 47px;
+      border-bottom: 1px solid #edf0eb;
+      color: #3e4a40;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+    }
+
+    .mobile-project-table-row strong:last-child {
+      color: #244b35;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .mobile-project-enquire {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding: 0 14px;
+      background: #193d2c;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      text-decoration: none;
+    }
+
+    .mobile-project-enquire span {
+      color: #e0c994;
+      font-size: 17px;
+    }
+
+    .mobile-project-note {
+      margin: 9px 0 0;
+      color: #858c82;
+      font-family: Arial, sans-serif;
+      font-size: 8px;
+      line-height: 1.5;
+    }
+
+    /* Athashri is represented in the mobile accordion above; retain the original desktop strip. */
+    .athashri-strip {
+      display: none;
+    }
+
     .price-section {
       padding: 58px 0 48px;
     }
@@ -1097,4 +1405,8 @@ const projects = [
       animation: none;
     }
   }
+  #pricing {
+  scroll-margin-top: 100px;
+}
+
 </style>
