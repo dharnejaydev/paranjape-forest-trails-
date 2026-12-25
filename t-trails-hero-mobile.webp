@@ -1,0 +1,16 @@
+ src/components/Amenities.astro         | 1088 [31m-----------------------------[m
+ src/components/FloorPlans.astro        | 1098 [31m-----------------------------[m
+ src/components/Footer.astro            |  666 [31m------------------[m
+ src/components/Hero.astro              |  696 [31m------------------[m
+ src/components/LeadForm.astro          |  760 [31m--------------------[m
+ src/components/Location.astro          |  751 [31m--------------------[m
+ src/components/Masterplan.astro        |    0
+ src/components/Overview.astro          |  122 [31m----[m
+ src/components/ProjectCollection.astro | 1201 [31m--------------------------------[m
+ src/components/ProjectStats.astro      |  449 [31m------------[m
+ src/components/layout/Footer.astro     |    0
+ src/components/sections/Hero.astro     |   36 [32m+[m[31m-[m
+ src/components/ui/Button.astro         |    0
+ src/components/ui/Icon.astro           |    0
+ src/components/ui/SectionTitle.astro   |    0
+ 15 files changed, 26 insertions(+), 6841 deletions(-)
