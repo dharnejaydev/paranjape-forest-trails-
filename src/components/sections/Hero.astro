@@ -1,15 +1,22 @@
-
 ---
 ---
 
 <section class="hero" id="home">
 
-  <img
-    class="hero-image"
-    src="/images/hero/forest-trails-hero.webp"
-    alt="Aerial view of Paranjape Forest Trails Bhugaon"
-    fetchpriority="high"
-  />
+  <picture class="hero-image-picture">
+    <source
+      media="(max-width: 600px)"
+      srcset="/images/hero/forest-trails-hero-mobile.webp"
+      type="image/webp"
+    />
+    <img
+      class="hero-image"
+      src="/images/hero/forest-trails-hero.webp"
+      alt="Aerial view of Paranjape Forest Trails Bhugaon"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
 
   <div class="hero-overlay"></div>
 
@@ -182,14 +189,23 @@
     background: #20372b;
   }
 
-  /* BACKGROUND */
-  .hero-image {
+  /* RESPONSIVE BACKGROUND IMAGE */
+  .hero-image-picture {
     position: absolute;
     inset: 0;
     z-index: -2;
+    display: block;
     width: 100%;
     height: 100%;
+    overflow: hidden;
+  }
+
+  .hero-image {
+    position: absolute;
+    inset: 0;
     display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center 48%;
   }
