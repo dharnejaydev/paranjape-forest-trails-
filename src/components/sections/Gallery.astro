@@ -50,6 +50,7 @@ const slides = [
       </h2>
     </div>
 
+    <!-- GALLERY SLIDER -->
     <div class="gallery-slider" data-gallery-slider>
 
       {slides.map((slide, index) => {
@@ -62,17 +63,18 @@ const slides = [
           <article
             class:list={["gallery-slide", { active: index === 0 }]}
             aria-hidden={index !== 0 ? "true" : "false"}
-            data-image={slide.image}
-            data-mobile-image={mobileImage}
           >
             <picture>
+              <!-- MOBILE IMAGE -->
               <source
                 media="(max-width: 600px)"
-                srcset={index === 0 ? mobileImage : undefined}
+                srcset={mobileImage}
+                type="image/webp"
               />
 
+              <!-- DESKTOP IMAGE -->
               <img
-                src={index === 0 ? slide.image : undefined}
+                src={slide.image}
                 alt={slide.alt}
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchpriority={index === 0 ? "high" : "auto"}
@@ -91,6 +93,7 @@ const slides = [
         );
       })}
 
+      <!-- PREVIOUS BUTTON -->
       <button
         class="gallery-arrow gallery-prev"
         type="button"
@@ -101,6 +104,7 @@ const slides = [
         </svg>
       </button>
 
+      <!-- NEXT BUTTON -->
       <button
         class="gallery-arrow gallery-next"
         type="button"
@@ -111,6 +115,7 @@ const slides = [
         </svg>
       </button>
 
+      <!-- IMAGE COUNTER -->
       <div class="gallery-counter">
         <span data-current>01</span>
         <span class="counter-line"></span>
@@ -127,6 +132,7 @@ const slides = [
       </p>
     </div>
 
+    <!-- CTA -->
     <div class="gallery-cta">
       <a href="#enquiry" class="gallery-button">
         BOOK YOUR FREE SITE VISIT
@@ -148,43 +154,8 @@ const slides = [
 
     let activeIndex = 0;
 
-    // Load an image only when its slide is needed.
-    function loadSlideImage(index) {
-      const slide = slides[index];
-
-      if (!slide) return;
-
-      const picture = slide.querySelector("picture");
-      const image = picture?.querySelector("img");
-      const source = picture?.querySelector("source");
-
-      if (!image || image.dataset.loaded === "true") return;
-
-      const desktopImage = slide.dataset.image;
-      const mobileImage = slide.dataset.mobileImage;
-
-      if (source && mobileImage) {
-        source.srcset = mobileImage;
-      }
-
-      if (desktopImage) {
-        image.src = desktopImage;
-      }
-
-      image.dataset.loaded = "true";
-    }
-
-    // Prepare the next image without loading the entire gallery.
-    function preloadNextImage(index) {
-      const nextIndex = (index + 1) % slides.length;
-
-      loadSlideImage(nextIndex);
-    }
-
     function showSlide(index) {
       activeIndex = (index + slides.length) % slides.length;
-
-      loadSlideImage(activeIndex);
 
       slides.forEach((slide, i) => {
         const isActive = i === activeIndex;
@@ -196,8 +167,6 @@ const slides = [
       if (current) {
         current.textContent = String(activeIndex + 1).padStart(2, "0");
       }
-
-      preloadNextImage(activeIndex);
     }
 
     previous?.addEventListener("click", () => {
@@ -208,7 +177,6 @@ const slides = [
       showSlide(activeIndex + 1);
     });
 
-    // Load the first slide and prepare the next one.
     showSlide(0);
   });
 </script>

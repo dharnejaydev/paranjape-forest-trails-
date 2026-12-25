@@ -65,39 +65,54 @@ const amenities = [
       </p>
     </div>
 
-    <!-- OPTIMIZED AMENITY SLIDER -->
+    <!-- OPTIMIZED RESPONSIVE AMENITY SLIDER -->
 
     <div class="amenity-slider" data-amenity-slider>
 
       <div class="slides">
 
-        {amenities.map((item, index) => (
-          <article
-            class={`amenity-slide ${index === 0 ? "active" : ""}`}
-            aria-hidden={index === 0 ? "false" : "true"}
-            data-image={item.image}
-          >
-            <img
-              src={index === 0 ? item.image : undefined}
-              alt={`${item.title} at Forest Trails`}
-              width="1600"
-              height="900"
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchpriority={index === 0 ? "high" : "auto"}
-              decoding="async"
-            />
+        {amenities.map((item, index) => {
+          const mobileImage = item.image.replace(
+            "/images/amenities/",
+            "/images/amenities/mobile/"
+          );
 
-            <div class="slide-overlay"></div>
+          return (
+            <article
+              class={`amenity-slide ${index === 0 ? "active" : ""}`}
+              aria-hidden={index === 0 ? "false" : "true"}
+              data-image={item.image}
+            >
+              <picture>
+                <!-- MOBILE IMAGE -->
+                <source
+                  media="(max-width: 600px)"
+                  srcset={mobileImage}
+                  type="image/webp"
+                />
 
-            <div class="slide-content">
-              <h3>{item.title}</h3>
-            </div>
+                <!-- DESKTOP IMAGE -->
+                <img
+                  src={index === 0 ? item.image : undefined}
+                  alt={`${item.title} at Forest Trails`}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : "auto"}
+                  decoding="async"
+                />
+              </picture>
 
-            <span class="slide-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-          </article>
-        ))}
+              <div class="slide-overlay"></div>
+
+              <div class="slide-content">
+                <h3>{item.title}</h3>
+              </div>
+
+              <span class="slide-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </article>
+          );
+        })}
 
       </div>
 
@@ -241,18 +256,29 @@ const amenities = [
     z-index: 1;
   }
 
-  .amenity-slide > img {
+  /* RESPONSIVE IMAGE */
+
+  .amenity-slide picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .amenity-slide picture img {
     position: absolute;
     inset: 0;
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     transform: scale(1.035);
     transition: transform 1.2s ease;
   }
 
-  .amenity-slide.active > img {
+  .amenity-slide.active picture img {
     transform: scale(1);
   }
 
@@ -646,7 +672,7 @@ const amenities = [
 
   @media (prefers-reduced-motion: reduce) {
     .amenity-slide,
-    .amenity-slide > img,
+    .amenity-slide picture img,
     .progress-track span {
       transition: none;
     }
@@ -684,7 +710,7 @@ const amenities = [
       }
     };
 
-    // Preload the next slide to make navigation smoother.
+    // Preload the next slide.
     const preloadNextImage = (index) => {
       const nextIndex = (index + 1) % slides.length;
       loadSlideImage(nextIndex);
@@ -693,7 +719,6 @@ const amenities = [
     const showSlide = (index) => {
       activeIndex = (index + slides.length) % slides.length;
 
-      // Load current and next image.
       loadSlideImage(activeIndex);
       preloadNextImage(activeIndex);
 
@@ -732,7 +757,6 @@ const amenities = [
       const deltaX = event.changedTouches[0].clientX - touchStartX;
       const deltaY = event.changedTouches[0].clientY - touchStartY;
 
-      // Ignore vertical scrolling and short movements.
       if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY)) {
         return;
       }
@@ -744,7 +768,7 @@ const amenities = [
       }
     }, { passive: true });
 
-    // Initialize the first slide.
+    // Initialize first slide.
     showSlide(0);
   });
 </script>
