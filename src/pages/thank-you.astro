@@ -1,0 +1,312 @@
+---
+const pageTitle = "Thank You | Paranjape Forest Trails, Bhugaon Pune";
+const pageDescription =
+  "Thank you for your enquiry about Paranjape Forest Trails, Bhugaon, Pune. Our team will connect with you shortly.";
+const phoneNumber = "+917066787989";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#193b2d" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      (function(w,d,s,l,i){
+        w[l]=w[l]||[];
+        w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+        j.async=true;
+        j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+        f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-KH7BX34B');
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-KH7BX34B"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
+
+    <main class="thankyou-page">
+      <section class="confirmation-card" aria-labelledby="thankyou-title">
+        <a class="brand" href="/" aria-label="Paranjape Forest Trails home">
+          <img
+            src="/images/paranjape-forest-trails-logo.png"
+            alt="Paranjape Forest Trails"
+            width="240"
+            height="68"
+          />
+        </a>
+
+        <div class="success-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="m8 16.5 5.2 5.2L24.5 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <p class="eyebrow">THANK YOU!</p>
+        <h1 id="thankyou-title">Your Enquiry Has Been<br class="desktop-break" /> Successfully Received</h1>
+        <p class="intro">
+          Thank you for your interest in <strong>Paranjape Forest Trails.</strong>
+          Our property team will contact you shortly to assist you with project
+          details, pricing, and site visit information.
+        </p>
+
+        <a class="home-button" href="/">BACK TO HOME</a>
+
+        <footer class="card-footer">
+          <p>FOREST LIVING · BHUGAON, PUNE</p>
+          <span>© {new Date().getFullYear()} Paranjape Forest Trails. All Rights Reserved.</span>
+          <a href={`tel:${phoneNumber}`}>Need assistance? Call 70667 87989</a>
+        </footer>
+      </section>
+    </main>
+
+    <style>
+      :global(*) { box-sizing: border-box; }
+      :global(html) {
+        min-height: 100%;
+        background: #15231b;
+      }
+      :global(body) {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        color: #202820;
+        font-family: "DM Sans", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      :global(a) { color: inherit; text-decoration: none; }
+
+      .thankyou-page {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100svh;
+        place-items: center;
+        padding: clamp(24px, 5vh, 56px) 22px;
+        background:
+          linear-gradient(rgba(9, 22, 15, .70), rgba(9, 22, 15, .78)),
+          url("/images/hero/forest-trails-hero.png") center / cover no-repeat,
+          #15231b;
+      }
+
+      .confirmation-card {
+        width: min(100%, 680px);
+        margin: auto;
+        padding: clamp(38px, 5vw, 60px) clamp(28px, 6vw, 68px) 30px;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 20px 65px rgba(0, 0, 0, .23);
+        text-align: center;
+      }
+
+      .brand {
+        display: inline-flex;
+        max-width: 100%;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 28px;
+      }
+      .brand img {
+        display: block;
+        width: min(225px, 65vw);
+        max-width: 100%;
+        height: auto;
+        max-height: 66px;
+        object-fit: contain;
+      }
+
+      .success-mark {
+        display: grid;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 14px;
+        place-items: center;
+        border-radius: 50%;
+        background: #20bd69;
+        color: #fff;
+      }
+      .success-mark svg { display: block; width: 31px; height: 31px; }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: #20ad62;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .2em;
+      }
+
+      h1 {
+        max-width: 560px;
+        margin: 0 auto;
+        color: #171b18;
+        font-family: "DM Sans", Arial, sans-serif;
+        font-size: clamp(30px, 4vw, 42px);
+        font-weight: 650;
+        letter-spacing: -.045em;
+        line-height: 1.18;
+        overflow-wrap: break-word;
+      }
+
+      .intro {
+        max-width: 510px;
+        margin: 20px auto 30px;
+        color: #777e78;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .intro strong { color: #252d27; font-weight: 600; }
+
+      .home-button {
+        display: inline-flex;
+        width: min(100%, 210px);
+        min-height: 49px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 22px;
+        border-radius: 5px;
+        background: #203d2c;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .13em;
+        transition: background .2s ease;
+      }
+      .home-button:hover { background: #31543d; }
+
+      .card-footer {
+        display: grid;
+        gap: 10px;
+        margin-top: 31px;
+        padding-top: 23px;
+        border-top: 1px solid #eceee9;
+      }
+      .card-footer p {
+        margin: 0;
+        color: #929990;
+        font-size: 9px;
+        letter-spacing: .15em;
+        line-height: 1.6;
+      }
+      .card-footer span {
+        color: #a0a59e;
+        font-size: 10px;
+        line-height: 1.6;
+      }
+      .card-footer a {
+        color: #526b55;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+
+      /* Small laptops and tablets */
+      @media (max-width: 900px) {
+        .thankyou-page { padding: 32px 20px; }
+        .confirmation-card { width: min(100%, 620px); }
+      }
+
+      /* Phones */
+      @media (max-width: 600px) {
+        .thankyou-page {
+          min-height: 100vh;
+          min-height: 100svh;
+          padding: 22px 15px;
+          background-position: center;
+        }
+        .confirmation-card {
+          width: 100%;
+          max-width: 460px;
+          padding: 32px 22px 24px;
+          border-radius: 11px;
+        }
+        .brand { margin-bottom: 24px; }
+        .brand img {
+          width: min(190px, 62vw);
+          max-height: 58px;
+        }
+        .success-mark {
+          width: 56px;
+          height: 56px;
+          margin-bottom: 13px;
+        }
+        .success-mark svg { width: 28px; height: 28px; }
+        .eyebrow {
+          margin-bottom: 12px;
+          font-size: 11px;
+          letter-spacing: .18em;
+        }
+        h1 {
+          max-width: 390px;
+          font-size: clamp(27px, 7.4vw, 35px);
+          letter-spacing: -.04em;
+          line-height: 1.2;
+        }
+        .desktop-break { display: none; }
+        .intro {
+          max-width: 370px;
+          margin: 15px auto 23px;
+          font-size: 13px;
+          line-height: 1.75;
+        }
+        .home-button {
+          width: 100%;
+          max-width: 260px;
+          min-height: 48px;
+        }
+        .card-footer {
+          gap: 8px;
+          margin-top: 25px;
+          padding-top: 18px;
+        }
+        .card-footer p {
+          font-size: 8px;
+          letter-spacing: .1em;
+        }
+        .card-footer span,
+        .card-footer a { font-size: 9px; }
+      }
+
+      /* Very narrow phones */
+      @media (max-width: 360px) {
+        .thankyou-page { padding: 16px 11px; }
+        .confirmation-card { padding: 28px 17px 21px; }
+        .brand img { width: 170px; }
+        h1 { font-size: 27px; }
+        .intro { font-size: 12px; }
+      }
+
+      /* Short screens: keep the card comfortably scrollable instead of clipping it. */
+      @media (max-height: 680px) and (min-width: 601px) {
+        .thankyou-page { place-items: start center; }
+        .confirmation-card { margin: 12px auto; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition-duration: .01ms !important; }
+      }
+    </style>
+  </body>
+</html>

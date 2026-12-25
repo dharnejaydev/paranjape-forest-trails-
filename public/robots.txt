@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://paranjape-forest-trails.dharnejaydev1.workers.dev/sitemap.xml

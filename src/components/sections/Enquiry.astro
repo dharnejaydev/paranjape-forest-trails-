@@ -79,6 +79,113 @@
 </section>
 
 
+
+<script
+  type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+></script>
+
+<script is:inline>
+  (() => {
+    const initForestEnquiryForm = () => {
+      const form = document.getElementById("forest-enquiry-form");
+      if (!form || form.dataset.emailjsInitialized === "true") return;
+
+      form.dataset.emailjsInitialized = "true";
+
+      const nameInput = form.querySelector("#enquiry-name");
+      const phoneInput = form.querySelector("#enquiry-phone");
+      const submitButton = form.querySelector(".enquiry-submit");
+      const submitLabel = submitButton?.querySelector("span");
+      const privacyNote = form.querySelector(".privacy-note");
+
+      const SERVICE_ID = "service_zykw8ue";
+      const TEMPLATE_ID = "template_iyqjom9";
+      const PUBLIC_KEY = "FOTLNhfG-RXdWql-8";
+
+      const status = document.createElement("p");
+      status.className = "enquiry-status";
+      status.id = "forest-enquiry-status";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.style.cssText =
+        "margin: -8px 0 0; font-size: 12px; line-height: 1.6; color: #526b48;";
+      if (privacyNote) {
+        form.insertBefore(status, privacyNote);
+      } else {
+        form.appendChild(status);
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+
+        if (!name) {
+          status.textContent = "Please enter your full name.";
+          nameInput.focus();
+          return;
+        }
+
+        if (!/^[6-9][0-9]{9}$/.test(phone)) {
+          status.textContent = "Please enter a valid 10-digit Indian mobile number.";
+          phoneInput.focus();
+          return;
+        }
+
+        if (!window.emailjs) {
+          status.textContent = "The enquiry service could not load. Please try again.";
+          status.style.color = "#a33";
+          return;
+        }
+
+        if (submitButton) submitButton.disabled = true;
+        if (submitLabel) submitLabel.textContent = "SENDING...";
+        status.style.color = "#526b48";
+        status.textContent = "Sending your enquiry...";
+
+        try {
+          await window.emailjs.send(
+            SERVICE_ID,
+            TEMPLATE_ID,
+            {
+              name,
+              phone: "+91 " + phone
+            },
+            { publicKey: PUBLIC_KEY }
+          );
+
+          // Redirect only after EmailJS confirms the enquiry was sent.
+          // Do not show an inline success message on the form.
+          window.location.assign("/thank-you/");
+          return;
+        } catch (error) {
+          console.error("Forest Trails EmailJS error:", error);
+          status.style.color = "#a33";
+          status.textContent =
+            "Sorry, we couldn't submit your enquiry. Please try again or call our team.";
+        } finally {
+          if (submitButton) submitButton.disabled = false;
+          if (submitLabel) submitLabel.textContent = "REQUEST A CALL BACK";
+        }
+      });
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initForestEnquiryForm, { once: true });
+    } else {
+      initForestEnquiryForm();
+    }
+  })();
+</script>
+
+
 <style>
   .enquiry-section {
     padding: 70px 4%;
@@ -301,6 +408,11 @@
 
   .enquiry-submit:hover {
     background: #263725;
+  }
+
+  .enquiry-submit:disabled {
+    opacity: .65;
+    cursor: wait;
   }
 
   .submit-arrow {
