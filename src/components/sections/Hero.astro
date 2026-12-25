@@ -37,9 +37,9 @@
         and everyday living come together.
       </p>
 
-      <a href="#enquiry" class="hero-cta">
-        <span>BOOK YOUR FREE SITE VISIT</span>
-      </a>
+      <button type="button" class="hero-cta" data-modal-open>
+  <span>BOOK YOUR FREE SITE VISIT</span>
+</button>
 
     </div>
 
@@ -103,10 +103,15 @@
               <div class="price"><span>₹</span>49 <small>L*</small></div>
             </div>
 
-            <a href="#projects" class="card-cta">
-              <span>EXPLORE<br />RESIDENCES</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
-            </a>
+            <a
+  href="https://paranjapesforesttrails.co.in/#pricing"
+  class="card-cta"
+>
+  <span>EXPLORE<br />RESIDENCES</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="m9 5 7 7-7 7" />
+  </svg>
+</a>
           </div>
 
           <p class="disclaimer">*Terms and conditions apply.</p>
@@ -304,6 +309,8 @@
     font-weight: 800;
     letter-spacing: 1.5px;
     transition: all .3s ease;
+     cursor: pointer;
+  appearance: none;
   }
 
   .hero-cta:hover {
