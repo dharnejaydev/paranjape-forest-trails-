@@ -51,6 +51,7 @@ const slides = [
     </div>
 
     <div class="gallery-slider" data-gallery-slider>
+
       {slides.map((slide, index) => {
         const mobileImage = slide.image.replace(
           "/images/gallery/",
@@ -58,16 +59,23 @@ const slides = [
         );
 
         return (
-          <article class:list={["gallery-slide", { active: index === 0 }]}>
+          <article
+            class:list={["gallery-slide", { active: index === 0 }]}
+            aria-hidden={index !== 0 ? "true" : "false"}
+            data-image={slide.image}
+            data-mobile-image={mobileImage}
+          >
             <picture>
               <source
                 media="(max-width: 600px)"
-                srcset={mobileImage}
+                srcset={index === 0 ? mobileImage : undefined}
               />
+
               <img
-                src={slide.image}
+                src={index === 0 ? slide.image : undefined}
                 alt={slide.alt}
                 loading={index === 0 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : "auto"}
                 decoding="async"
               />
             </picture>
@@ -76,20 +84,28 @@ const slides = [
 
             <div class="gallery-copy">
               <span class="gallery-eyebrow">{slide.eyebrow}</span>
-<h3>{slide.title}</h3>
+              <h3>{slide.title}</h3>
               <p>{slide.description}</p>
             </div>
           </article>
         );
       })}
 
-      <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous image">
+      <button
+        class="gallery-arrow gallery-prev"
+        type="button"
+        aria-label="Previous image"
+      >
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M19 12H5M12 5L5 12L12 19" />
         </svg>
       </button>
 
-      <button class="gallery-arrow gallery-next" type="button" aria-label="Next image">
+      <button
+        class="gallery-arrow gallery-next"
+        type="button"
+        aria-label="Next image"
+      >
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M5 12H19M12 5L19 12L12 19" />
         </svg>
@@ -100,12 +116,14 @@ const slides = [
         <span class="counter-line"></span>
         <span>0{slides.length}</span>
       </div>
+
     </div>
 
     <!-- SEO CONTENT -->
     <div class="gallery-seo-copy">
       <p>
-        Discover Paranjape Forest Trails Bhugaon, a thoughtfully planned Forest Trails Township where nature meets modern living.
+        Discover Paranjape Forest Trails Bhugaon, a thoughtfully planned
+        Forest Trails Township where nature meets modern living.
       </p>
     </div>
 
@@ -120,27 +138,78 @@ const slides = [
 
 <script>
   document.querySelectorAll("[data-gallery-slider]").forEach((slider) => {
-    const slides = Array.from(slider.querySelectorAll(".gallery-slide"));
+    const slides = Array.from(
+      slider.querySelectorAll(".gallery-slide")
+    );
+
     const previous = slider.querySelector(".gallery-prev");
     const next = slider.querySelector(".gallery-next");
     const current = slider.querySelector("[data-current]");
 
     let activeIndex = 0;
 
+    // Load an image only when its slide is needed.
+    function loadSlideImage(index) {
+      const slide = slides[index];
+
+      if (!slide) return;
+
+      const picture = slide.querySelector("picture");
+      const image = picture?.querySelector("img");
+      const source = picture?.querySelector("source");
+
+      if (!image || image.dataset.loaded === "true") return;
+
+      const desktopImage = slide.dataset.image;
+      const mobileImage = slide.dataset.mobileImage;
+
+      if (source && mobileImage) {
+        source.srcset = mobileImage;
+      }
+
+      if (desktopImage) {
+        image.src = desktopImage;
+      }
+
+      image.dataset.loaded = "true";
+    }
+
+    // Prepare the next image without loading the entire gallery.
+    function preloadNextImage(index) {
+      const nextIndex = (index + 1) % slides.length;
+
+      loadSlideImage(nextIndex);
+    }
+
     function showSlide(index) {
       activeIndex = (index + slides.length) % slides.length;
 
+      loadSlideImage(activeIndex);
+
       slides.forEach((slide, i) => {
-        slide.classList.toggle("active", i === activeIndex);
+        const isActive = i === activeIndex;
+
+        slide.classList.toggle("active", isActive);
+        slide.setAttribute("aria-hidden", String(!isActive));
       });
 
       if (current) {
         current.textContent = String(activeIndex + 1).padStart(2, "0");
       }
+
+      preloadNextImage(activeIndex);
     }
 
-    previous?.addEventListener("click", () => showSlide(activeIndex - 1));
-    next?.addEventListener("click", () => showSlide(activeIndex + 1));
+    previous?.addEventListener("click", () => {
+      showSlide(activeIndex - 1);
+    });
+
+    next?.addEventListener("click", () => {
+      showSlide(activeIndex + 1);
+    });
+
+    // Load the first slide and prepare the next one.
+    showSlide(0);
   });
 </script>
 
@@ -183,6 +252,8 @@ const slides = [
     font-style: italic;
   }
 
+  /* GALLERY SLIDER */
+
   .gallery-slider {
     position: relative;
     height: min(49vw, 690px);
@@ -216,6 +287,8 @@ const slides = [
   }
 
   .gallery-slide picture img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -266,7 +339,7 @@ const slides = [
     letter-spacing: 3.5px;
   }
 
-  .gallery-copy h2 {
+  .gallery-copy h3 {
     max-width: 650px;
     color: #fff;
     font-family: Georgia, serif;
@@ -474,7 +547,7 @@ const slides = [
       letter-spacing: 2.5px;
     }
 
-    .gallery-copy h2 {
+    .gallery-copy h3 {
       font-size: clamp(39px, 10vw, 54px);
     }
 

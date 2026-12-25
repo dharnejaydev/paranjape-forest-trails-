@@ -58,12 +58,15 @@ const highlights = [
 
     <div class="highlights-heading">
       <span class="heading-kicker">BEYOND EVERYDAY LIVING</span>
+
       <h2>More to <em>experience.</em></h2>
+
       <p>
         Explore <strong>Paranjape Forest Trails Bhugaon</strong>,
         a thoughtfully designed <strong>Forest Trails Township</strong>
         offering distinctive experiences and a nature-inspired lifestyle.
       </p>
+
       <span class="heading-line"></span>
     </div>
 
@@ -86,8 +89,9 @@ const highlights = [
 
                 <img
                   src={item.image}
-                  alt={item.name}
-                  loading="lazy"
+                  alt={`${item.name} at Paranjape Forest Trails Township`}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : "auto"}
                   decoding="async"
                 />
               </picture>
@@ -264,7 +268,7 @@ const highlights = [
     z-index: 2;
     top: 17px;
     left: 18px;
-    color: rgba(255,255,255,0.95);
+    color: rgba(255, 255, 255, 0.95);
     font-family: Georgia, serif;
     font-size: 12px;
     letter-spacing: 1px;
@@ -286,7 +290,7 @@ const highlights = [
     line-height: 1;
     letter-spacing: -0.7px;
     text-align: center;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
   }
 
   /* TEXT */
