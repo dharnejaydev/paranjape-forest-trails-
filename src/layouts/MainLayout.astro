@@ -1,4 +1,3 @@
-
 ---
 import "../styles/global.css";
 
@@ -33,15 +32,18 @@ const {
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
-        event: "gtm.js",
-        "gtm.start": new Date().getTime()
+        "gtm.start": new Date().getTime(),
+        event: "gtm.js"
       });
+
+      const firstScript = document.getElementsByTagName("script")[0];
+      const gtmScript = document.createElement("script");
+
+      gtmScript.async = true;
+      gtmScript.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T3W8JW3X";
+
+      firstScript.parentNode.insertBefore(gtmScript, firstScript);
     </script>
-    <script
-      is:inline
-      async
-      src="https://www.googletagmanager.com/gtm.js?id=GTM-T3W8JW3X"
-    ></script>
     <!-- End Google Tag Manager -->
   </head>
 
@@ -53,10 +55,35 @@ const {
         height="0"
         width="0"
         style="display:none;visibility:hidden"
+        title="Google Tag Manager"
       ></iframe>
     </noscript>
     <!-- End Google Tag Manager (noscript) -->
 
     <slot />
+
+    <!-- Start: TraceMyIP Tracking -->
+    <div
+      id="elemID031021"
+      style="line-height:16px;text-align:center;z-index:100000;"
+    >
+      <script
+        async
+        type="text/javascript"
+        src="https://s2.tracemyip.org/vLg/lgUrl.php?pidnVar2=105310&amp;prtVar2=4&amp;stlVar2=1500~1798218055~14*2~0F5999*F7FFE6*537899*000000~1*1*1*1*1&amp;rgtype=4684NR-IPIB&amp;scvVar2=12"
+      ></script>
+
+      <noscript>
+        <a href="https://www.tracemyip.org/website-visitors-alerts.htm">
+          <img
+            src="https://s2.tracemyip.org/vLg/1500~1798218055~14*2~0F5999*F7FFE6*537899*000000~1*1*1*1*1/4684NR-IPIB/105310/4/12/ans/"
+            alt="Website Visitor Notifications by TraceMyIP"
+            referrerpolicy="no-referrer-when-downgrade"
+            style="border:0px;"
+          />
+        </a>
+      </noscript>
+    </div>
+    <!-- End: TraceMyIP Tracking -->
   </body>
 </html>
