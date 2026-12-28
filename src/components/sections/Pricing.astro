@@ -32,7 +32,7 @@ const projects = [
     status: "ONGOING",
     units: [
       { type: "2 BHK", area: "1,002", price: "₹95 L" },
-      { type: "2 BHK", area: "1,092", price: "₹1.04 Cr" },
+      { type: "2 BHK", area: "1,092", price: "₹1.05 Cr" },
       { type: "2+2 BHK", area: "2,180", price: "₹2 Cr" },
       { type: "3 BHK", area: "1,433", price: "₹1.49 Cr" },
     ],
@@ -52,7 +52,7 @@ const projects = [
     category: "RESIDENTIAL PLOTS",
     status: "ONGOING",
     units: [
-      { type: "Plot", area: "1,938", price: "₹1.35 Cr" },
+      { type: "Plot", area: "1,938", price: "₹1.40 Cr" },
       { type: "Plot", area: "2,000", price: "₹1.40 Cr" },
       { type: "Plot", area: "2,500", price: "₹1.66 Cr" },
     ],
@@ -212,12 +212,24 @@ const mobileProjects = [
                 <strong class="unit-price">{unit.price}</strong>
 
                 <a
-                  href="#enquiry"
-                  class="cost-link"
-                  aria-label={`Enquire about ${project.name} ${unit.type}`}
-                >
-                  Enquire
-                </a>
+  href="#enquiry"
+  class:list={[
+    "cost-link",
+    {
+      "highgardens-1002-close":
+        project.name === "The Highgardens" &&
+        unit.type === "2 BHK" &&
+        unit.area === "1,002"
+    }
+  ]}
+  aria-label={`Enquire about ${project.name} ${unit.type}`}
+>
+  {project.name === "The Highgardens" &&
+   unit.type === "2 BHK" &&
+   unit.area === "1,002"
+    ? "Enquire Close"
+    : "Enquire"}
+</a>
 
               </div>
             ))}
@@ -274,10 +286,21 @@ const mobileProjects = [
               </div>
               {project.units.map((unit) => (
                 <div class="mobile-project-table-row">
-                  <strong>{unit.type}</strong>
-                  <span>{unit.area === "On request" ? "On request" : `${unit.area} sq. ft.`}</span>
-                  <strong>{unit.price}</strong>
-                </div>
+  <strong>{unit.type}</strong>
+
+  <span>
+    {unit.area === "On request" ? "On request" : `${unit.area} sq. ft.`}
+  </span>
+
+  {project.name === "The Highgardens" && unit.area === "1,002" ? (
+    <span class="mobile-sold-out-price">
+      <s>{unit.price}</s>
+      <small>SOLD OUT</small>
+    </span>
+  ) : (
+    <strong>{unit.price}</strong>
+  )}
+</div>
               ))}
             </div>
             <a href="#enquiry" class="mobile-project-enquire">ENQUIRE ABOUT THIS PROJECT <span aria-hidden="true">→</span></a>
@@ -693,6 +716,19 @@ const mobileProjects = [
     border-color: #244b35;
     color: #fff;
   }
+
+  /* Red CTA only for The Highgardens – 2 BHK, 1,002 sq. ft. */
+.cost-link.highgardens-1002-close {
+  background: #dc3545;
+  border: 1px solid #dc3545;
+  color: #ffffff;
+}
+
+.cost-link.highgardens-1002-close:hover {
+  background: #b02a37;
+  border-color: #b02a37;
+  color: #ffffff;
+}
 
   .pricing-footnote {
     display: flex;
@@ -1407,6 +1443,33 @@ const mobileProjects = [
   }
   #pricing {
   scroll-margin-top: 100px;
+}
+
+/* Sold out label – only for Highgardens 1,002 sq. ft. on mobile */
+.mobile-sold-out-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.mobile-sold-out-price s {
+  color: #858c82;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  text-decoration: line-through;
+  text-decoration-color: #dc3545;
+  text-decoration-thickness: 2px;
+}
+
+.mobile-sold-out-price small {
+  color: #dc3545;
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
 }
 
 </style>
