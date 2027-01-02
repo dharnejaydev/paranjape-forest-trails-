@@ -63,18 +63,17 @@ const slides = [
           <article
             class:list={["gallery-slide", { active: index === 0 }]}
             aria-hidden={index !== 0 ? "true" : "false"}
+            data-image={slide.image}
+            data-mobile-image={mobileImage}
           >
             <picture>
-              <!-- MOBILE IMAGE -->
               <source
                 media="(max-width: 600px)"
-                srcset={mobileImage}
-                type="image/webp"
+                data-mobile-src={mobileImage}
               />
 
-              <!-- DESKTOP IMAGE -->
               <img
-                src={slide.image}
+                src={index === 0 ? slide.image : undefined}
                 alt={slide.alt}
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchpriority={index === 0 ? "high" : "auto"}
@@ -115,7 +114,7 @@ const slides = [
         </svg>
       </button>
 
-      <!-- IMAGE COUNTER -->
+      <!-- COUNTER -->
       <div class="gallery-counter">
         <span data-current>01</span>
         <span class="counter-line"></span>
@@ -154,8 +153,61 @@ const slides = [
 
     let activeIndex = 0;
 
+    // Load the correct responsive image.
+    function loadSlideImage(index) {
+      const slide = slides[index];
+
+      if (!slide) return;
+
+      const picture = slide.querySelector("picture");
+      const image = picture?.querySelector("img");
+      const source = picture?.querySelector("source");
+
+      if (!image) return;
+
+      if (image.dataset.loaded === "true") return;
+
+      const desktopImage = slide.dataset.image;
+      const mobileImage = slide.dataset.mobileImage;
+
+      const isMobile = window.matchMedia(
+        "(max-width: 600px)"
+      ).matches;
+
+      if (isMobile && source && mobileImage) {
+        source.srcset = mobileImage;
+      }
+
+      image.addEventListener(
+        "error",
+        () => {
+          // Fall back to desktop image if mobile image fails.
+          if (
+            isMobile &&
+            desktopImage &&
+            image.currentSrc.includes("/mobile/")
+          ) {
+            source?.removeAttribute("srcset");
+            image.src = desktopImage;
+          }
+        },
+        { once: true }
+      );
+
+      image.src = desktopImage;
+      image.dataset.loaded = "true";
+    }
+
+    // Prepare the next image for smoother navigation.
+    function preloadNextImage(index) {
+      const nextIndex = (index + 1) % slides.length;
+      loadSlideImage(nextIndex);
+    }
+
     function showSlide(index) {
       activeIndex = (index + slides.length) % slides.length;
+
+      loadSlideImage(activeIndex);
 
       slides.forEach((slide, i) => {
         const isActive = i === activeIndex;
@@ -167,6 +219,8 @@ const slides = [
       if (current) {
         current.textContent = String(activeIndex + 1).padStart(2, "0");
       }
+
+      preloadNextImage(activeIndex);
     }
 
     previous?.addEventListener("click", () => {
@@ -177,6 +231,7 @@ const slides = [
       showSlide(activeIndex + 1);
     });
 
+    // Initial slide.
     showSlide(0);
   });
 </script>
